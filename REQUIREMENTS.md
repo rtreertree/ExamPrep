@@ -1,16 +1,16 @@
-# Exam Prep — project requirements
+# Phonet Exam — project requirements
 
 Status: planning only. This handoff defines the application; it does not authorize implementation or deployment in this task.
 
 ## Purpose
 
-A university student imports an exam or flashcard file created by any AI tool or by hand, saves it to a private account, and practices from it. Exam Prep displays the supplied content and records practice; generating questions happens outside the application.
+A university student imports an exam or flashcard file created by any AI tool or by hand, saves it to a private account, and practices from it. Phonet Exam displays the supplied content and records practice; generating questions happens outside the application.
 
 ## Core flow
 
 1. Open “Create with your AI” to customize and copy a self-contained prompt, or create content manually. The [authoring skill](skills/exam-prep-author/SKILL.md) and examples are available as optional downloads.
 2. Receive a `.examprep.json` file containing an exam or flashcard deck.
-3. Sign in to Exam Prep, import the file, review its preview, and save it.
+3. Sign in to Phonet Exam, import the file, review its preview, and save it.
 4. Practice, resume unfinished attempts, review previous results, and retry mistakes.
 5. Edit the study set, save changes, and export a compatible file at any time.
 

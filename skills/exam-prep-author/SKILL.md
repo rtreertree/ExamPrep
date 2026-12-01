@@ -1,11 +1,11 @@
 ---
 name: exam-prep-author
-description: Create or revise portable Exam Prep JSON exam and flashcard files from a student's topic, notes, or source material, including Markdown, LaTeX, and written-answer rubrics.
+description: Create or revise portable Phonet Exam JSON exam and flashcard files from a student's topic, notes, or source material, including Markdown, LaTeX, and written-answer rubrics.
 ---
 
-# Exam Prep file authoring
+# Phonet Exam file authoring
 
-Generate study content for import into Exam Prep. These instructions are self-contained and can be given to any AI platform or followed manually. The format is a version-1 design contract; the application is planned separately.
+Generate study content for import into Phonet Exam. These instructions are self-contained and can be given to any AI platform or followed manually. The format is a version-1 design contract; the application is planned separately.
 
 ## Workflow
 

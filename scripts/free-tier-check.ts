@@ -124,7 +124,7 @@ async function checkRuntime() {
     db = connectDatabase(process.env.DATABASE_URL ?? "");
     databaseStage = "runtime connection/password-hashing probe";
     const probe = await db.$queryRaw<{ supported: boolean }[]>`
-    SELECT length(public.crypt('Exam Prep readiness probe', public.gen_salt('bf', 12))) = 60 AS supported
+    SELECT length(public.crypt('Phonet Exam readiness probe', public.gen_salt('bf', 12))) = 60 AS supported
   `;
     check(
       probe[0]?.supported,

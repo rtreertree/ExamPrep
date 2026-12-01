@@ -121,7 +121,7 @@ describe("release smoke", () => {
         case "/":
         case "/history":
           return new Response(
-            '<title>Exam Prep</title><div id="root"></div><script src="/assets/abc.js"></script>',
+            '<title>Phonet Exam</title><div id="root"></div><script src="/assets/abc.js"></script>',
             {
               headers: {
                 "content-type": "text/html",

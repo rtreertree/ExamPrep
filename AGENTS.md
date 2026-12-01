@@ -1,4 +1,4 @@
-# ExamPrep
+# Phonet Exam
 
 - Start with the files named in the task. For a feature request, find its row in the [code map](docs/code-map.md) for source files and tests. Use `rg -n` in the relevant files or directories and read the matching sections. Update the map when an entry point or test moves.
 - Use `client/App.tsx` for page routes, `server/app.ts` for API registration, and `prisma/schema.prisma` for the data model.

@@ -12,6 +12,7 @@ const isCurrentHash = (hash: string) =>
 // bcrypt receives 64 printable ASCII bytes, so long/Unicode passwords never
 // encounter its 72-byte truncation or NUL rules. The pepper stays outside Neon.
 export function passwordInput(password: string, pepper: string): string {
+  // Existing hashes depend on this stable domain separator.
   return createHmac("sha384", pepper)
     .update("Exam Prep password v1\0")
     .update(password.normalize("NFKC"))

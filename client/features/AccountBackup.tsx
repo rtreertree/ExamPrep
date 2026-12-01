@@ -38,10 +38,13 @@ export function AccountBackup() {
         `/backup?history=${includeHistory ? 1 : 0}`,
       );
       const date = new Date().toISOString().slice(0, 10);
-      download(JSON.stringify(files.library), `exam-prep-library-${date}.json`);
+      download(
+        JSON.stringify(files.library),
+        `phonet-exam-library-${date}.json`,
+      );
       if (files.history)
         setHistoryDownload({
-          name: `exam-prep-history-${date}.json`,
+          name: `phonet-exam-history-${date}.json`,
           data: JSON.stringify(files.history),
         });
     } catch (e) {

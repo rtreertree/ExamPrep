@@ -157,5 +157,5 @@ jobs:
           elif [[ "$PRODUCTION" == success ]]; then result="Production smoke and clone conversion passed"
           else result="${PRODUCTION_PHASE:-Production}: $PRODUCTION"
           fi
-          printf '### Release result\n\n%s\n\nCommit: `%s`\n\nAttempt tag: `%s`\n\n[Exam Prep](https://exam.phonet.app)\n' \
+          printf '### Release result\n\n%s\n\nCommit: `%s`\n\nAttempt tag: `%s`\n\n[Phonet Exam](https://exam.phonet.app)\n' \
             "$result" "$GITHUB_SHA" "$RELEASE_TAG" >> "$GITHUB_STEP_SUMMARY"

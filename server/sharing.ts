@@ -250,7 +250,7 @@ export function registerSharing(app: Hono<Context>, secret: string) {
       `;
         if (!recipient)
           throw new HTTPException(404, {
-            message: "No Exam Prep account uses that email.",
+            message: "No Phonet Exam account uses that email.",
           });
         const [coOwner] = await tx.$queryRaw<{ userId: string }[]>`
         SELECT "userId" FROM "LibraryEntry" WHERE "studySetId" = ${setId} AND "userId" = ${recipient.id} AND "coOwner"

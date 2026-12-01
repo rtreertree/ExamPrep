@@ -61,7 +61,7 @@ test("complete study workflow, recovery, partial credit, flashcards, responsive 
     if (message.type() === "error") consoleErrors.push(message.text());
   });
   await page.goto("/");
-  await expect(page).toHaveTitle("Exam Prep");
+  await expect(page).toHaveTitle("Phonet Exam");
   await page
     .getByRole("region", { name: "Study on your terms." })
     .getByRole("link", { name: "Get started" })
@@ -161,7 +161,7 @@ test("complete study workflow, recovery, partial credit, flashcards, responsive 
     page.getByRole("button", { name: "Copied", exact: true }),
   ).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
-    "Exam Prep v1 file rules:",
+    "Phonet Exam v1 file rules:",
   );
   await page
     .getByText("Optional instructions and examples", { exact: true })
@@ -721,7 +721,7 @@ test("Admin and Discover on desktop and mobile use the live owner and independen
       await apiRequest(page.request, "/sets", "POST", content)
     ).json();
     await page.goto("/admin");
-    await expect(page).toHaveTitle("Exam Prep");
+    await expect(page).toHaveTitle("Phonet Exam");
     await page.getByRole("searchbox", { name: "Search users" }).fill(emails[1]);
     await page.getByRole("link", { name: "Reader", exact: true }).click();
     await page.getByRole("button", { name: "Add item" }).click();

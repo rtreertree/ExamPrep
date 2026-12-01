@@ -74,7 +74,7 @@ export async function readPracticeRecoveryFile(
     throw new Error("This recovery file is too large.");
   const checkpoint = checkpointSchema.safeParse(JSON.parse(await file.text()));
   if (!checkpoint.success)
-    throw new Error("This file is not an Exam Prep practice recovery copy.");
+    throw new Error("This file is not a Phonet Exam practice recovery copy.");
   if (
     checkpoint.data.userId !== userId ||
     checkpoint.data.attemptId !== attemptId

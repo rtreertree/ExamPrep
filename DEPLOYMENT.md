@@ -6,7 +6,7 @@ entry point uses the same application and migrations.
 
 ## Initial setup
 
-1. Source belongs in [rtreertree/ExamPrep](https://github.com/rtreertree/ExamPrep),
+1. Source belongs in [the Phonet Exam repository](https://github.com/rtreertree/ExamPrep),
    default branch **main**. This folder had no Git history; the first commit preserves
    the existing application. Local secret files, dependencies and generated builds
    are ignored. Do not commit them.

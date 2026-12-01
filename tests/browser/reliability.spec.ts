@@ -396,7 +396,7 @@ for (const mode of ["Next", "Previous", "picker"] as const) {
       if (calls++ === 0) await hold.delay();
     };
     await page.goto("/practice/attempt");
-    await expect(page).toHaveTitle("Exam Prep");
+    await expect(page).toHaveTitle("Phonet Exam");
     const answer = page.getByLabel("Your answer", { exact: true });
     await answer.fill("Initial answer");
     if (mode === "picker") {
@@ -1408,7 +1408,7 @@ test("continues a converted clone's local draft and saves it as a separate set",
   await page.goto("/library");
   await page.getByRole("link", { name: "Continue Reliable study" }).click();
   await expect(page).toHaveURL(/\/sets\/set\/edit$/);
-  await expect(page).toHaveTitle("Exam Prep");
+  await expect(page).toHaveTitle("Phonet Exam");
   await page.getByRole("button", { name: "Restore draft" }).click();
   await expect(page.getByLabel("Question", { exact: true })).toHaveValue(
     "Unpublished edits",
@@ -1801,7 +1801,7 @@ test("mobile editor starts near the question, keeps Save visible, and previews t
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/sets/set/edit");
-  await expect(page).toHaveTitle("Exam Prep");
+  await expect(page).toHaveTitle("Phonet Exam");
   await expect(page.locator(".set-details")).not.toHaveAttribute("open", "");
   const prompt = page.getByLabel("Question", { exact: true });
   await expect(prompt).toBeVisible();
@@ -1990,7 +1990,7 @@ test("browse folders and organize one Library page at a time", async ({
   await expect(
     page.getByRole("button", { name: "Unfiled 1 set" }),
   ).toBeVisible();
-  await expect(page).toHaveTitle("Exam Prep");
+  await expect(page).toHaveTitle("Phonet Exam");
   await page.screenshot({
     path: "/tmp/examprep-folders-desktop.png",
     animations: "disabled",
@@ -2302,7 +2302,7 @@ test("sign-in resumes the requested page and preserves its filters", async ({
   await password.press("Enter");
   await expect.poll(() => api.requests).toContain("/api/auth/sign-in/email");
   await expect(page).toHaveURL(requested);
-  await expect(page).toHaveTitle("Exam Prep");
+  await expect(page).toHaveTitle("Phonet Exam");
   await expect(page.getByLabel("Search history")).toHaveValue("Reliable");
   await expect(page.getByRole("tab", { name: "In progress" })).toHaveAttribute(
     "aria-selected",

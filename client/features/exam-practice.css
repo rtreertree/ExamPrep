@@ -3,7 +3,7 @@
   max-width: 1080px;
 }
 .practice-frame[data-direction="backward"] {
-  --study-travel: -7px;
+  --study-travel: -4px;
 }
 .practice-frame .focus-brand .button.secondary {
   background: transparent;
@@ -321,7 +321,7 @@
     gap: 12px;
     margin-top: 18px;
     padding-top: 16px;
-    border-top: 1px solid var(--navigation-control);
+    border-top: 1px solid var(--divider);
   }
   .practice-rail-tools > .button {
     justify-self: start;

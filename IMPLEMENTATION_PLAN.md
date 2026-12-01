@@ -1,4 +1,4 @@
-# Exam Prep — implementation plan
+# Phonet Exam — implementation plan
 
 Read [REQUIREMENTS.md](REQUIREMENTS.md), [design.md](design.md), and the [file authoring skill](skills/exam-prep-author/SKILL.md) first. This document is a future build sequence, not application code.
 

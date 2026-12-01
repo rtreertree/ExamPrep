@@ -205,7 +205,9 @@ function AppShell() {
         className="workspace-main"
         key={location.pathname}
       >
-        <Outlet />
+        <Suspense fallback={<LoadingRows label="Loading page" />}>
+          <Outlet />
+        </Suspense>
       </main>
       <nav
         className="mobile-destinations navigation-surface"

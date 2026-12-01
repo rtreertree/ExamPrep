@@ -18,7 +18,7 @@ export type Config = {
 };
 export function createAuth(db: Database, config: Config, atomicReset: boolean) {
   return betterAuth({
-    appName: "Exam Prep",
+    appName: "Phonet Exam",
     baseURL: config.BETTER_AUTH_URL,
     secret: config.BETTER_AUTH_SECRET,
     database: prismaAdapter(db, {

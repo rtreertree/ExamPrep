@@ -1,4 +1,4 @@
-# Exam Prep
+# Phonet Exam
 
 A private exam and flashcard application. TypeScript, React/Vite, Hono, Better Auth, Prisma 7, and Neon PostgreSQL. AI authoring happens outside the app. The repository's requirements, implementation plan, design, and authoring skill remain the product references; their earlier “planning only” wording predates this implementation.
 
@@ -11,7 +11,7 @@ Use Node **24.14+** (the tested version is 24.14.0) and npm. All direct dependen
 3. `npm ci`
 4. `npm run db:migrate`
 5. `npm run build`
-6. `npm start` and open [Exam Prep](http://127.0.0.1:8787).
+6. `npm start` and open [Phonet Exam](http://127.0.0.1:8787).
 
 Register an account in the application. There are no seeded users, sets, or simulated saves. Use Create → Create with your AI to customize and copy a complete prompt. Bring the generated JSON or file back to preview and save. The optional instructions and examples are also available under `public/downloads`.
 

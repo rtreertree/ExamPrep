@@ -60,7 +60,7 @@ export function AuthProvider({
   if (waitForSession && error)
     return (
       <main className="auth-page">
-        <h1>Exam Prep</h1>
+        <h1>Phonet Exam</h1>
         <ErrorNotice error={error} retry={refresh} />
       </main>
     );

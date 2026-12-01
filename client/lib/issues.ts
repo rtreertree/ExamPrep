@@ -48,5 +48,5 @@ export function issueLabel(issue: Issue) {
   return `${location}: ${issue.message === "Must contain text." ? "Enter some text." : issue.message}`;
 }
 export const repairInstructions = (issues: Issue[]) =>
-  "Repair my attached Exam Prep v1 file without removing or changing unrelated study content. Keep schemaVersion 1. Fix these validation issues and return the complete corrected file:\n" +
+  "Repair my attached Phonet Exam v1 file without removing or changing unrelated study content. Keep schemaVersion 1. Fix these validation issues and return the complete corrected file:\n" +
   issues.map((i) => `${issueLabel(i)} (${i.path})`).join("\n");

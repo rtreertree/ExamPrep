@@ -19,7 +19,7 @@ export async function checkSmoke(base, { worker, releaseTag }) {
   );
   const text = await html.text();
   assert(
-    text.includes("<title>Exam Prep</title>") && text.includes('id="root"'),
+    text.includes("<title>Phonet Exam</title>") && text.includes('id="root"'),
     "Frontend identity/root is missing.",
   );
   assert(

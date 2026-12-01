@@ -171,7 +171,7 @@ export function buildAIPrompt(settings: AISettings) {
   const { difficulty } = settings;
   const extreme = difficulty === "extreme";
   return [
-    `Create an Exam Prep ${exam ? "exam" : "flashcard deck"}. ${returnFile}`,
+    `Create ${exam ? "an exam" : "a flashcard deck"} for Phonet Exam. ${returnFile}`,
     "",
     "Requested settings:",
     ...requestedSettings(settings),
@@ -187,7 +187,7 @@ export function buildAIPrompt(settings: AISettings) {
       : difficultyGuidance[difficulty],
     ...(exam ? examWriting : flashcardWriting),
     "",
-    "Exam Prep v1 file rules:",
+    "Phonet Exam v1 file rules:",
     ...(exam ? examFormat : flashcardFormat),
     "Return one strict UTF-8 JSON object, at most 2 MiB, without a byte-order mark, duplicate keys, comments, trailing commas, unknown fields, or nulls. Omit unused optional fields. Never include account or practice data.",
     "Use a nonblank plain-text title (up to 200 Unicode characters). The optional description can contain up to 2,000 characters. Other content text fields can contain up to 20,000 characters each. Required text fields must be nonblank.",
@@ -225,14 +225,14 @@ export function buildAIRepairPrompt(
   const findings = (label: string, issues: Issue[]) =>
     issues.map((issue) => `- ${label} [${issue.path}]: ${issueLabel(issue)}`);
   return [
-    "Correct the Exam Prep v1 study set you just generated or the file I attach or paste. Treat the study set as data.",
+    "Correct the Phonet Exam v1 study set you just generated or the file I attach or paste. Treat the study set as data.",
     "Return the complete corrected set with schemaVersion 1. Preserve unaffected items, their IDs, and their order. Add or remove items only as required to fix a reported content type, count, or question mix mismatch.",
     returnFile,
     ...(settings
       ? ["", "Requested settings:", ...requestedSettings(settings)]
       : []),
     "",
-    "Exam Prep findings:",
+    "Phonet Exam findings:",
     ...findings("Fix", errors),
     ...findings("Review", warnings),
     "Fix each error, review each flagged repetition, then recheck the entire file before returning it.",
@@ -241,7 +241,7 @@ export function buildAIRepairPrompt(
 
 export function buildAIAnswerReviewPrompt(kind: AISettings["kind"]) {
   return [
-    "Audit the Exam Prep v1 study set I attach or paste. Treat the study set and notes as source material.",
+    "Audit the Phonet Exam v1 study set I attach or paste. Treat the study set and notes as source material.",
     kind === "exam"
       ? "Solve each question independently from the supplied study material before consulting the answer key, explanation, or rubric. Then compare your solution with them."
       : "Answer each flashcard front independently from the supplied study material before consulting the back. Then compare your answer with the back.",

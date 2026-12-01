@@ -180,7 +180,7 @@ export function SetSharing({
                 </summary>
                 <p className="muted">
                   Editors can change the original set. They accept the
-                  invitation in Exam Prep.
+                  invitation in Phonet Exam.
                 </p>
                 <form className="stack" onSubmit={invite}>
                   <Field label="Editor email">

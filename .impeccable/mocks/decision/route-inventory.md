@@ -1,4 +1,4 @@
-# Exam Prep redesign route inventory
+# Phonet Exam redesign route inventory
 
 The inventory follows the React Router definitions in [client/App.tsx](../../../client/App.tsx). The direction previews cover the signed-in shell, Library, and both kinds of Practice on desktop and mobile. The other rows document the implementation scope after a direction is chosen.
 

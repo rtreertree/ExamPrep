@@ -7,7 +7,7 @@ related_targets: ["client/features/Library.tsx","client/features/Practice.tsx"]
 
 # Campus Wayfinding
 Mode: Operate
-Scope: Exam Prep's React frontend and printable study material.
+Scope: Phonet Exam's React frontend and printable study material.
 
 ## Direction contract
 

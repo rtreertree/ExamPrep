@@ -30,8 +30,17 @@ test("the landing page renders during session lookup and opens the signed-in lib
   const landing = page.getByRole("heading", { name: "Study on your terms." });
   try {
     await page.goto("/");
-    await expect(page).toHaveTitle("Exam Prep");
+    await expect(page).toHaveTitle("Phonet Exam");
     await expect(landing).toBeVisible();
+    const wordmark = page.getByRole("link", { name: "Phonet Exam" }).first();
+    await expect(wordmark).toBeVisible();
+    await expect
+      .poll(() =>
+        wordmark.locator("use").evaluate((glyph) => {
+          return (glyph as SVGGraphicsElement).getBBox().width;
+        }),
+      )
+      .toBeGreaterThan(0);
   } finally {
     completeSession();
   }
@@ -102,6 +111,7 @@ test("visitors can copy a self-contained flashcard prompt before signing in", as
   await generator.getByRole("button", { name: "Copy prompt" }).click();
   await expect(generator.getByRole("button", { name: "Copied" })).toBeVisible();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copied).toContain("Create a flashcard deck for Phonet Exam.");
   expect(copied).toContain(
     "Level: University\nLanguage: Thai\nItems: exactly 16\nDifficulty: Extremely hard",
   );
@@ -137,7 +147,7 @@ test("visitors can copy a self-contained flashcard prompt before signing in", as
   ).toBeChecked();
 
   await page
-    .getByRole("link", { name: "write one in the Exam Prep editor" })
+    .getByRole("link", { name: "write one in the Phonet Exam editor" })
     .click();
   await expect(page).toHaveURL(/#editor-path$/);
   await page.getByRole("link", { name: "Sign in to use the editor" }).click();

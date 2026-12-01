@@ -1,4 +1,4 @@
-# ExamPrep code map
+# Phonet Exam code map
 
 Paths start at the repository root. Open the first file for the behavior you're changing. The other files trace the feature across layers.
 

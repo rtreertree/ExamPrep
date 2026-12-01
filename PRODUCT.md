@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Exam Prep was built for university students who want to turn course material into practice exams and flashcards, resume studying across devices, and revisit mistakes. Students can also share sets with classmates and co-edit them. How much to prioritize collaboration in future work is open.
+Phonet Exam was built for university students who want to turn course material into practice exams and flashcards, resume studying across devices, and revisit mistakes. Students can also share sets with classmates and co-edit them. How much to prioritize collaboration in future work is open.
 
 ## Product Purpose
 
@@ -16,7 +16,7 @@ Help students build a private study library and practice from material they choo
 
 ## Positioning
 
-Students can author material by hand or with an AI tool of their choice and bring it into the same editor and practice flows. **Create with your AI** prepares a prompt for use outside Exam Prep. The app validates, previews, and saves the returned content. The same portable study-set format supports import and export.
+Students can author material by hand or with an AI tool of their choice and bring it into the same editor and practice flows. **Create with your AI** prepares a prompt for use outside Phonet Exam. The app validates, previews, and saves the returned content. The same portable study-set format supports import and export.
 
 ## Operating Context
 
@@ -32,7 +32,7 @@ Students can author material by hand or with an AI tool of their choice and brin
 
 ## Brand Commitments
 
-The product name is **Exam Prep**. The repository's existing design handoff records the interface direction. [Design handoff](design.md)
+The product name is **Phonet Exam**. The repository's existing design handoff records the interface direction. [Design handoff](design.md)
 
 ## Evidence on Hand
 

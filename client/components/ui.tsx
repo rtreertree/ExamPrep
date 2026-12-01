@@ -10,7 +10,7 @@ import {
   type ComponentPropsWithRef,
   type ReactNode,
 } from "react";
-import { X, ChevronDown, Check, BookOpen } from "lucide-react";
+import { X, ChevronDown, Check } from "lucide-react";
 import { ApiError } from "../lib/api";
 import { issuesOf, issueLabel } from "../lib/issues";
 import type { Issue } from "../../shared/json";
@@ -18,11 +18,12 @@ import { MAX_LIST_PAGE } from "../../shared/listing";
 export const FieldIssues = createContext<Issue[]>([]);
 export function BrandMark() {
   return (
-    <span className="wordmark">
-      <span className="wordmark-icon" aria-hidden="true">
-        <BookOpen size={18} />
-      </span>
-      Exam Prep
+    <span className="wordmark" role="img" aria-label="Phonet Exam">
+      <svg className="wordmark-initial" viewBox="0 0 28 32" aria-hidden="true">
+        <use href="/logo.svg#folded-p" />
+      </svg>
+      <span>honet</span>
+      <span className="wordmark-descriptor">Exam</span>
     </span>
   );
 }

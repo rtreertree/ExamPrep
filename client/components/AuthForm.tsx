@@ -114,7 +114,7 @@ export function AuthForm({
       ) : null}
       {onModeChange ? (
         <p className="auth-switch">
-          {register ? "Already have an account?" : "New to Exam Prep?"}{" "}
+          {register ? "Already have an account?" : "New to Phonet Exam?"}{" "}
           <Button
             variant="quiet"
             onClick={() => {

@@ -18,7 +18,7 @@ await writeFile(
   JSON.stringify(
     {
       ...z.toJSONSchema(contentSchema),
-      title: "Exam Prep version 1",
+      title: "Phonet Exam version 1",
       $comment:
         "Additional application validation is required. See VALIDATION.md: duplicate JSON keys; UTF-8/byte limits; nonblank Unicode strings; unique local IDs; answer references; allowed Markdown/LaTeX.",
     },

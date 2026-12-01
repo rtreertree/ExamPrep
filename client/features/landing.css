@@ -1,6 +1,6 @@
 /* The sample card uses these fonts without loading the study renderer. */
 @font-face {
-  font-display: block;
+  font-display: swap;
   font-family: "Landing Math Main";
   font-style: normal;
   font-weight: 400;
@@ -8,7 +8,7 @@
 }
 
 @font-face {
-  font-display: block;
+  font-display: swap;
   font-family: "Landing Math Italic";
   font-style: italic;
   font-weight: 400;
@@ -43,30 +43,12 @@
 }
 
 .landing-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  font-size: clamp(23px, 2.6vw, 38px);
-  line-height: 1;
-  letter-spacing: -0.045em;
-  font-weight: 600;
   text-decoration: none;
-  white-space: nowrap;
 }
 
-.landing-brand-mark {
-  display: grid;
-  place-items: center;
-  width: clamp(34px, 3vw, 46px);
-  aspect-ratio: 1;
-  border-radius: 26%;
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-.landing-brand-mark svg {
-  width: 59%;
-  height: 59%;
+.landing-brand .wordmark {
+  font-size: clamp(24px, 2.7vw, 39px);
+  line-height: 1;
 }
 
 .landing-header nav,
@@ -201,14 +183,18 @@
   scroll-margin-block: 24px;
   transition: background-color var(--quick);
 }
-.landing-flashcard:hover {
-  background: var(--navigation-hover);
+@media (hover: hover) {
+  .landing-flashcard:hover {
+    background: var(--navigation-hover);
+  }
 }
 .landing-card-face {
   display: grid;
   grid-template-rows: auto 1fr auto;
   min-height: 230px;
   gap: 14px;
+}
+.landing-card-face[data-revealed="true"] {
   animation: card-reveal var(--standard) var(--ease-out);
 }
 .landing-card-caption,
@@ -220,7 +206,7 @@
 
 .landing-card-caption {
   padding-bottom: 3.5%;
-  border-bottom: 1px solid var(--navigation-control);
+  border-bottom: 1px solid var(--divider);
   letter-spacing: 0.15em;
   text-transform: uppercase;
 }
@@ -561,10 +547,6 @@
   .landing-footer > div {
     min-height: 68px;
     gap: 12px;
-  }
-
-  .landing-brand {
-    gap: 9px;
   }
 
   .landing-header .landing-how-link {

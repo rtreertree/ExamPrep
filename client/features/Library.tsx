@@ -1,5 +1,12 @@
 import { copyLibrarySet } from "../lib/setSave";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Upload, Plus, ArrowLeft, ChevronDown, Folder, X } from "lucide-react";
 import { useResource } from "../lib/hooks";
@@ -32,8 +39,6 @@ import {
   Pagination,
   Tabs,
 } from "../components/ui";
-import { AIHandoffPanel } from "./AIHandoffPanel";
-import { ImportPanel } from "./ImportPanel";
 import { LibrarySetRow, type LibrarySetRowActions } from "./LibrarySetRow";
 import { PracticeSetup, type PracticeSet } from "../components/PracticeSetup";
 import { NextStudyAction } from "./NextStudyAction";
@@ -48,6 +53,15 @@ import {
   type OrderItem,
 } from "./LibraryOrganization";
 import "./library-editor.css";
+
+const AIHandoffPanel = lazy(() =>
+  import("./AIHandoffPanel").then((module) => ({
+    default: module.AIHandoffPanel,
+  })),
+);
+const ImportPanel = lazy(() =>
+  import("./ImportPanel").then((module) => ({ default: module.ImportPanel })),
+);
 
 const setArrangements = [
   { value: "updated", label: "Last updated" },
@@ -929,23 +943,38 @@ export function LibraryPage() {
           onSave={(changes) => void organizeSelected(changes)}
         />
       ) : null}
-      {panel && panel !== "ai" ? (
-        <ImportPanel
-          aiSettings={panel === "import" ? undefined : panel.aiSettings}
-          onClose={() => setPanel(null)}
-          onSaved={(set) => {
-            setSaved(set);
-            resetFilters();
-            setPanel(null);
-            refreshLibrary();
-          }}
-        />
-      ) : panel === "ai" ? (
-        <AIHandoffPanel
-          key={user!.id}
-          onClose={() => setPanel(null)}
-          onImport={(aiSettings) => setPanel({ aiSettings })}
-        />
+      {panel ? (
+        <Suspense
+          fallback={
+            <Dialog
+              title={
+                panel === "ai" ? "Create with your AI" : "Import a study set"
+              }
+              onClose={() => setPanel(null)}
+            >
+              <LoadingRows />
+            </Dialog>
+          }
+        >
+          {panel === "ai" ? (
+            <AIHandoffPanel
+              key={user!.id}
+              onClose={() => setPanel(null)}
+              onImport={(aiSettings) => setPanel({ aiSettings })}
+            />
+          ) : (
+            <ImportPanel
+              aiSettings={panel === "import" ? undefined : panel.aiSettings}
+              onClose={() => setPanel(null)}
+              onSaved={(set) => {
+                setSaved(set);
+                resetFilters();
+                setPanel(null);
+                refreshLibrary();
+              }}
+            />
+          )}
+        </Suspense>
       ) : null}
       {settingUp ? (
         <PracticeSetup

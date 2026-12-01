@@ -132,7 +132,7 @@ test("notation keyboard edits, preserves prose, exports v1 types, and fits deskt
   });
   const api = await mockAPI(page);
   await page.goto("/sets/notation/edit");
-  await expect(page).toHaveTitle("Exam Prep");
+  await expect(page).toHaveTitle("Phonet Exam");
   await expect(
     page.getByRole("heading", {
       name: "Notation practice",

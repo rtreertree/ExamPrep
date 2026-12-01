@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Exam Prep · Design previews</title>
+<title>Phonet Exam · Design previews</title>
 <style>
 * { box-sizing:border-box }
 body { margin:0; font:15px/1.5 system-ui,sans-serif; background:#edf1ed; color:#172b29 }
@@ -413,7 +413,7 @@ dialog .button { margin-top:15px }
 </head>
 <body>
 <div class="review" aria-label="Prototype controls">
-  <b>Exam Prep · Design previews</b>
+  <b>Phonet Exam · Design previews</b>
   <label>Direction <select id="theme" aria-label="Direction">
     <option value="lab-notes">Lab Notes</option><option value="reading-room">Reading Room</option>
     <option value="campus-signs">Campus Wayfinding</option><option value="classic">Classic Workspace</option>
@@ -472,7 +472,7 @@ function button(label, options={}) {
   const {kind='', before, after, action, extra=''} = options;
   return '<button type="button" class="button '+kind+'"'+(action?' data-action="'+action+'"':'')+' '+extra+'>'+(before?icon(before):'')+label+(after?icon(after):'')+'</button>';
 }
-function wordmark() { return '<div class="wordmark"><span class="mark">'+icon('book')+'</span>Exam Prep</div>'; }
+function wordmark() { return '<div class="wordmark"><span class="mark">'+icon('book')+'</span>Phonet Exam</div>'; }
 const examples = [
   {title:'Calculus practice', kind:'Exams', label:'Exam · 3 questions', icon:'file', page:'exam'},
   {title:'Derivative rules', kind:'Flashcards', label:'Flashcards · 2 cards', icon:'cards', page:'flash'}

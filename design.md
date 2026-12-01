@@ -1,4 +1,4 @@
-# Exam Prep — Graphite / Volt
+# Phonet Exam — Graphite / Volt
 
 UI direction and reusable design system for the implementing AI agent. This is a design handoff; no application UI has been implemented.
 
@@ -8,7 +8,7 @@ Read [requirements](REQUIREMENTS.md), [implementation plan](IMPLEMENTATION_PLAN.
 
 **Minimal, contemporary, with a little depth.** Matte charcoal surfaces, warm white typography, a restrained lime accent, and one faint background gradient. A light frosted treatment on navigation and overlays adds softness. Large titles sit above useful lists. Numbers occupy a narrow margin. Learning content gets space. Controls feel quick and precise.
 
-The product name remains **Exam Prep**. “Graphite / Volt” is the internal theme name, not a badge or headline to add to the interface.
+The product name remains **Phonet Exam**. “Graphite / Volt” is the internal theme name, not a badge or headline to add to the interface.
 
 Four recurring visual signatures give the application its identity:
 
@@ -120,7 +120,7 @@ Outline icons use one consistent family, 18 px default, 20 px in primary navigat
 
 Two variants of one `AppShell`:
 
-- **Workspace:** Library, History, Editor, Account. At 1200 px and above, a 216 px left sidebar contains Exam Prep, Library, History, and Account at the bottom. Main area has 48 px gutters and maximum content width 1320 px. The sidebar uses a shared active marker; it does not become a decorative dashboard.
+- **Workspace:** Library, History, Editor, Account. At 1200 px and above, a 216 px left sidebar contains Phonet Exam, Library, History, and Account at the bottom. Main area has 48 px gutters and maximum content width 1320 px. The sidebar uses a shared active marker; it does not become a decorative dashboard.
 - **Focus:** Exam/flashcard practice and results. Replace the sidebar with a 72 px header containing Library/back, set title, and save status. Center the study column at a maximum 800 px; an optional question navigator occupies a separate 176 px rail on wide screens. A sticky footer remains in document flow and reserves its own space.
 
 | Width | Behavior |

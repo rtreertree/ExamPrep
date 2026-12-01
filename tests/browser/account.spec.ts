@@ -49,7 +49,7 @@ test("previews a backup before restoring and saves study text size", async ({
     return route.fulfill({ status: 404, json: { error: "Unexpected path." } });
   });
   await page.goto("/account");
-  await expect(page).toHaveTitle("Exam Prep");
+  await expect(page).toHaveTitle("Phonet Exam");
   await expect(
     page.getByRole("heading", { name: "Library backup" }),
   ).toBeVisible();
@@ -71,12 +71,12 @@ test("previews a backup before restoring and saves study text size", async ({
     page.waitForEvent("download"),
     page.getByRole("button", { name: "Download library backup" }).click(),
   ]);
-  expect(libraryDownload.suggestedFilename()).toMatch(/^exam-prep-library-/);
+  expect(libraryDownload.suggestedFilename()).toMatch(/^phonet-exam-library-/);
   const [historyDownload] = await Promise.all([
     page.waitForEvent("download"),
     page.getByRole("button", { name: "Download practice history" }).click(),
   ]);
-  expect(historyDownload.suggestedFilename()).toMatch(/^exam-prep-history-/);
+  expect(historyDownload.suggestedFilename()).toMatch(/^phonet-exam-history-/);
   await page.getByLabel("Library backup file").setInputFiles({
     name: "backup.json",
     mimeType: "application/json",

@@ -1,6 +1,6 @@
 # Phonet reimplementation requirements
 
-This brief reflects the ExamPrep worktree at `458ac2c` (Refine AI Prompting), including in-progress client changes, reviewed on 2026-11-28.
+This brief reflects the Phonet Exam worktree at `458ac2c` (Refine AI Prompting), including in-progress client changes, reviewed on 2026-11-28.
 
 ## 1. Product and rebuild scope
 
@@ -8,7 +8,7 @@ Build **Phonet**, a web application that lets students create or import practice
 
 Use **Phonet** in the application, browser titles and metadata, authentication screens, account emails, downloadable authoring materials, and setup documentation. The canonical production origin is `https://phonet.app`. Choose the new visual identity, layout, typography, colors, stack, and schema independently.
 
-Use this file as the rebuild brief. The current source, shipped file examples, and behavioral tests resolve implementation details. Earlier planning documents and design references are historical. Preserve the workflows, access rules, file compatibility, and data integrity described here. Ordinary internal API shapes and private routes can change with the client. Keep `.examprep.json` and the existing version-1 backup identifiers for interoperability with existing ExamPrep installations and tools.
+Use this file as the rebuild brief. The current source, shipped file examples, and behavioral tests resolve implementation details. Earlier planning documents and design references are historical. Preserve the workflows, access rules, file compatibility, and data integrity described here. Ordinary internal API shapes and private routes can change with the client. Keep `.examprep.json` and the existing version-1 backup identifiers for interoperability with existing Phonet Exam installations and tools.
 
 The rebuild covers the features described below. The current product has no built-in AI generation, document extraction, media uploads, classroom management, billing, social login, registration email verification, or general offline synchronization. Device-local recovery and server-confirmed cross-device progress are separate capabilities.
 

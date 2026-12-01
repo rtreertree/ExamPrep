@@ -21,7 +21,7 @@ export async function sendResetEmail(
       body: JSON.stringify({
         from: config.RESET_EMAIL_FROM,
         to: [email],
-        subject: "Reset your Exam Prep password",
+        subject: "Reset your Phonet Exam password",
         text: `Use this link within 30 minutes to choose a new password:\n\n${link}\n\nIf you didn't request a reset, you can ignore this email.`,
       }),
       signal: AbortSignal.timeout(10_000),

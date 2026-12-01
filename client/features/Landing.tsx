@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import {
   ArrowDown,
   ArrowUpRight,
-  BookOpen,
   Copy,
   PenLine,
   RefreshCw,
@@ -15,6 +14,7 @@ import {
 } from "../components/AIPromptGenerator";
 import { defaultAISettings } from "../lib/aiSettings";
 import { useAuth } from "../lib/auth";
+import { BrandMark } from "../components/ui";
 import "./landing.css";
 
 const studySteps = [
@@ -41,10 +41,7 @@ const studySteps = [
 function LandingBrand() {
   return (
     <a href="#top" className="landing-brand">
-      <span className="landing-brand-mark">
-        <BookOpen aria-hidden="true" />
-      </span>
-      Exam Prep
+      <BrandMark />
     </a>
   );
 }
@@ -76,6 +73,7 @@ function SampleFlashcard() {
       >
         <span
           className="landing-card-face"
+          data-revealed={revealed}
           key={String(revealed)}
           aria-hidden="true"
         >
@@ -132,7 +130,7 @@ function StudyMaterials({ signedIn }: { signedIn: boolean }) {
           <h2 id="landing-materials-title">How to get study material</h2>
           <p>
             Bring a topic or your notes. Use your AI to generate a set, or{" "}
-            <a href="#editor-path">write one in the Exam Prep editor</a>.
+            <a href="#editor-path">write one in the Phonet Exam editor</a>.
           </p>
         </div>
 

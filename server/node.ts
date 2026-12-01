@@ -40,7 +40,7 @@ const server = serve({
   port: Number(process.env.PORT ?? 8787),
   hostname: process.env.TEST_DATABASE_MODE === "1" ? "127.0.0.1" : "0.0.0.0",
 });
-console.info(`Exam Prep listening on port ${process.env.PORT ?? 8787}`);
+console.info(`Phonet Exam listening on port ${process.env.PORT ?? 8787}`);
 for (const signal of ["SIGINT", "SIGTERM"])
   process.on(signal, () => {
     server.close(() => process.exit(0));
