@@ -9,29 +9,49 @@
 
 .next-study-action {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.7fr) auto;
   align-items: center;
-  gap: 16px 24px;
-  margin-block-end: 24px;
-  padding: 16px 20px;
-  border: 1px solid var(--divider);
-  border-inline-start: 2px solid var(--accent);
-  border-radius: var(--radius-study);
-  background: var(--surface);
+  gap: 24px;
+  margin-block-end: 28px;
+  padding: clamp(18px, 3vw, 32px);
+  background: var(--highlight);
+  color: var(--on-highlight);
 }
-
 .next-study-action h2 {
-  display: -webkit-box;
-  margin: 2px 0;
-  overflow: hidden;
+  font: 700 clamp(34px, 4vw, 56px) / 1.05 var(--display-font);
   overflow-wrap: anywhere;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
 }
-
 .next-study-label {
-  color: var(--accent);
   font-size: 14px;
+  font-weight: 600;
+  margin-block-end: 4px;
+}
+.next-study-detail {
+  display: grid;
+  gap: 6px;
+  border-inline-start: 1px solid var(--highlight-rule);
+  padding-inline-start: 20px;
+  line-height: 1.4;
+}
+.next-study-detail .study-meter {
+  background: color-mix(in srgb, var(--highlight) 69%, var(--on-highlight));
+}
+.next-study-detail .study-meter > span {
+  background: var(--on-highlight);
+}
+.next-study-saved {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.next-study-action .button.primary {
+  --button-fill: var(--on-highlight);
+  --button-hover: #442b21;
+  --button-ink: var(--text);
+}
+.next-study-action :focus-visible {
+  outline-color: var(--on-highlight);
 }
 
 .library-tools {
@@ -87,11 +107,25 @@
     margin-block-end: 16px;
   }
   .next-study-action {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: start;
-    gap: 12px;
-    margin-block-end: 16px;
-    padding: 12px 16px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    margin-block-end: 20px;
+    padding: 14px;
+  }
+  .next-study-action h2 {
+    font-size: clamp(27px, 8vw, 42px);
+  }
+  .next-study-detail {
+    grid-column: 1;
+    border: 0;
+    padding: 0;
+    font-size: 13px;
+  }
+  .next-study-action > .button {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    padding-inline: 8px;
+    max-width: 9rem;
   }
   .library-tools {
     grid-template-columns: minmax(0, 1fr) auto;

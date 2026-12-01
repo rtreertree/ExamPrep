@@ -18,6 +18,12 @@ import { useAuth } from "../lib/auth";
 import { libraryReturnPath } from "../lib/libraryRoute";
 import { readPracticeRecoveryFile } from "../lib/practiceRecovery";
 import {
+  readingSize,
+  readingSizeOptions,
+  saveReadingSize,
+  type ReadingSize,
+} from "../lib/readingSize";
+import {
   Button,
   Dialog,
   ErrorNotice,
@@ -25,6 +31,7 @@ import {
   LoadingRows,
   Notice,
   SaveStatus,
+  StudyMeter,
 } from "../components/ui";
 import { StudyContent } from "../components/StudyContent";
 import { ScoreSummary } from "../components/ScoreSummary";
@@ -107,6 +114,8 @@ function Practice({
   const openAttempt = useOpenAttempt();
   const [confirm, setConfirm] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
+  const [textSizeOpen, setTextSizeOpen] = useState(false);
+  const [size, setSize] = useState(() => readingSize(user!.id));
   const [createReviewSet, setCreateReviewSet] = useState(false);
   const [retryError, setRetryError] = useState<Error>();
   const [recoveryFileError, setRecoveryFileError] = useState<Error>();
@@ -122,6 +131,9 @@ function Practice({
   const questionStage = useRef<HTMLElement>(null);
   const moving = useRef(false);
   const [focusQuestion, setFocusQuestion] = useState<number>();
+  const [studyDirection, setStudyDirection] = useState<"forward" | "backward">(
+    "forward",
+  );
   useEffect(() => {
     if (attempt.status === "in_progress" || !state.recoveryReady) return;
     const frame = requestAnimationFrame(() => resultHeading.current?.focus());
@@ -130,7 +142,9 @@ function Practice({
   useEffect(() => {
     if (focusQuestion !== position || navOpen || confirm) return;
     const frame = requestAnimationFrame(() => {
-      questionHeading.current?.focus({ preventScroll: true });
+      (questionHeading.current ?? questionStage.current)?.focus({
+        preventScroll: true,
+      });
       const top = questionStage.current?.getBoundingClientRect().top;
       if (top !== undefined && (top < 0 || top > window.innerHeight / 2)) {
         questionStage.current?.scrollIntoView({
@@ -163,11 +177,16 @@ function Practice({
   }
   async function go(index: number) {
     if (!isExam) {
-      if (await state.moveTo(index)) setNavOpen(false);
+      setStudyDirection(index < position ? "backward" : "forward");
+      if (await state.moveTo(index)) {
+        setNavOpen(false);
+        if (index !== position) setFocusQuestion(index);
+      }
       return;
     }
     if (moving.current) return;
     moving.current = true;
+    setStudyDirection(index < position ? "backward" : "forward");
     try {
       if (await state.moveTo(index)) {
         setNavOpen(false);
@@ -183,12 +202,15 @@ function Practice({
   }
   async function rate(rating: "known" | "review_again") {
     if (busy) return;
+    setStudyDirection("forward");
     setLastRating({ id: item.id, index: position, previous: r });
     const values = {
       ...responses,
       [item.id]: { ...r, revealed: true, rating },
     };
-    state.change(values, Math.min(position + 1, items.length - 1));
+    const next = Math.min(position + 1, items.length - 1);
+    state.change(values, next);
+    if (next !== position) setFocusQuestion(next);
   }
   async function retry(mode: RetryMode) {
     if (retrying) return;
@@ -290,6 +312,7 @@ function Practice({
       onJump={(index) => void go(index)}
     />
   ) : null;
+  const cardMapStart = Math.max(0, Math.min(position - 1, items.length - 4));
   if (!state.recoveryReady)
     return (
       <div className="focus-loading">
@@ -297,14 +320,19 @@ function Practice({
       </div>
     );
   return (
-    <div className={`practice-frame${isExam ? " exam-frame" : ""}`}>
-      <header className="focus-header frosted-navigation">
+    <div
+      className={`practice-frame${isExam ? " exam-frame" : ""}`}
+      data-direction={studyDirection}
+    >
+      <a className="skip-link" href="#practice-main">
+        Skip to practice content
+      </a>
+      <header className="focus-header navigation-surface">
         <div className="focus-brand">
           <Link className="button secondary" to={returnTo}>
             <ArrowLeft size={18} />
             {returnLabel}
           </Link>
-          <span className="wordmark">Exam Prep</span>
         </div>
         <strong>{doc.title}</strong>
         <SaveStatus
@@ -315,71 +343,127 @@ function Practice({
               : undefined
           }
         />
+        <div className="practice-rail-tools">
+          {isExam ? (
+            <aside className="exam-map-rail" aria-labelledby="exam-map-heading">
+              <h2 id="exam-map-heading">Question navigation</h2>
+              {navOpen ? null : questionMap}
+            </aside>
+          ) : (
+            <nav aria-label="Card navigation">
+              <h2>Card navigation</h2>
+              <div className="practice-card-map">
+                {items
+                  .slice(cardMapStart, cardMapStart + 4)
+                  .map((entry, offset) => {
+                    const index = cardMapStart + offset;
+                    return (
+                      <Button
+                        key={entry.id}
+                        aria-label={`Card ${index + 1}`}
+                        aria-current={position === index ? "step" : undefined}
+                        disabled={state.submitting}
+                        onClick={() => void go(index)}
+                      >
+                        {index + 1}
+                      </Button>
+                    );
+                  })}
+              </div>
+            </nav>
+          )}
+          <Button variant="quiet" onClick={() => setTextSizeOpen(true)}>
+            Study text size
+          </Button>
+        </div>
       </header>
-      <main className="focus-main">
-        {isExam ? (
-          <div className="exam-progress">
-            <div className="exam-progress-header">
-              {inProgress ? (
-                <p role="status" className="muted">
-                  <strong>
-                    {items.length - unanswered} of {items.length} answered
-                  </strong>
+      <main className="focus-main" id="practice-main" tabIndex={-1}>
+        <div className="practice-wayfinding">
+          <span className="practice-position" aria-hidden="true">
+            {position + 1}
+          </span>
+          <div className="practice-wayfinding-content">
+            {isExam ? (
+              <div className="exam-progress">
+                <div className="exam-progress-header">
+                  <h2
+                    className="practice-route-label"
+                    ref={questionHeading}
+                    tabIndex={-1}
+                  >
+                    Question {position + 1} of {items.length}
+                  </h2>
+                  {inProgress ? (
+                    <p role="status" className="muted">
+                      <strong>
+                        {items.length - unanswered} of {items.length} answered
+                      </strong>
+                    </p>
+                  ) : null}
+                  {inProgress && attempt.settings?.timerMinutes ? (
+                    <PracticeTimer
+                      startedAt={attempt.startedAt}
+                      minutes={attempt.settings.timerMinutes}
+                      exam
+                    />
+                  ) : null}
+                  <Button
+                    className="exam-picker"
+                    aria-label={`Question ${position + 1} of ${items.length}`}
+                    aria-haspopup="dialog"
+                    onClick={() => setNavOpen(true)}
+                  >
+                    <List size={16} aria-hidden="true" />
+                    Questions
+                  </Button>
+                </div>
+                {inProgress ? (
+                  <StudyMeter
+                    total={items.length}
+                    value={items.length - unanswered}
+                    label="Questions answered"
+                  />
+                ) : null}
+              </div>
+            ) : (
+              <>
+                {inProgress && attempt.settings?.timerMinutes ? (
+                  <PracticeTimer
+                    startedAt={attempt.startedAt}
+                    minutes={attempt.settings.timerMinutes}
+                  />
+                ) : null}
+                <div className="practice-progress">
+                  <StudyMeter
+                    total={items.length}
+                    value={position + 1}
+                    label="Study position"
+                  />
+                  <Button variant="quiet" onClick={() => setNavOpen(true)}>
+                    Card {position + 1} of {items.length}
+                  </Button>
+                </div>
+                <p role="status" className="muted completion-count">
+                  {items.length - unanswered} rated · {unanswered} unreviewed
                 </p>
-              ) : null}
-              {inProgress && attempt.settings?.timerMinutes ? (
-                <PracticeTimer
-                  startedAt={attempt.startedAt}
-                  minutes={attempt.settings.timerMinutes}
-                  exam
-                />
-              ) : null}
-              <Button
-                className="exam-picker"
-                aria-haspopup="dialog"
-                onClick={() => setNavOpen(true)}
-              >
-                <List size={16} aria-hidden="true" />
-                Question {position + 1} of {items.length}
-              </Button>
-            </div>
-            {inProgress ? (
-              <progress
-                max={items.length}
-                value={items.length - unanswered}
-                aria-label="Questions answered"
-              />
-            ) : null}
+                <span className="sr-only" aria-live="polite">
+                  Card {position + 1} of {items.length}.{" "}
+                  {attempt.status === "completed"
+                    ? "Assessment and saving complete."
+                    : ""}
+                </span>
+              </>
+            )}
           </div>
-        ) : (
-          <>
-            {inProgress && attempt.settings?.timerMinutes ? (
-              <PracticeTimer
-                startedAt={attempt.startedAt}
-                minutes={attempt.settings.timerMinutes}
-              />
-            ) : null}
-            <div className="practice-progress">
-              <progress
-                max={items.length}
-                value={position + 1}
-                aria-label="Study position"
-              />
-              <Button variant="quiet" onClick={() => setNavOpen(true)}>
-                Card {position + 1} of {items.length}
-              </Button>
-            </div>
-            <p role="status" className="muted completion-count">
-              {items.length - unanswered} rated · {unanswered} unreviewed
-            </p>
-            <span className="sr-only" aria-live="polite">
-              Card {position + 1} of {items.length}.{" "}
-              {attempt.status === "completed"
-                ? "Assessment and saving complete."
-                : ""}
-            </span>
-          </>
-        )}
+          <Button
+            variant="quiet"
+            className="practice-text-size"
+            aria-label="Study text size"
+            onClick={() => setTextSizeOpen(true)}
+          >
+            Text size
+          </Button>
+        </div>
         <ErrorNotice error={state.error} />
         {state.error ? (
           <Notice tone="warning">
@@ -518,9 +602,6 @@ function Practice({
           <section className="question-stage" ref={questionStage} key={item.id}>
             <div className="question-heading">
               <div className="exam-question-meta">
-                <h2 className="mono" ref={questionHeading} tabIndex={-1}>
-                  Question {position + 1} of {items.length}
-                </h2>
                 <p className="muted">
                   {item.type === "single_choice"
                     ? "Single choice"
@@ -614,13 +695,13 @@ function Practice({
             ) : null}
           </section>
         ) : doc.kind === "flashcards" && "front" in item ? (
-          <>
+          <section
+            ref={questionStage}
+            tabIndex={-1}
+            aria-label={`Card ${position + 1}`}
+          >
             {inProgress ? (
               <>
-                <p className="muted">
-                  Rating saves and moves to the next card. “Review again”
-                  selects it for a later retry.
-                </p>
                 {lastRating ? (
                   <Button
                     disabled={busy}
@@ -633,7 +714,9 @@ function Practice({
                           rating: lastRating.previous?.rating,
                         },
                       };
+                      setStudyDirection("backward");
                       state.change(values, lastRating.index);
+                      setFocusQuestion(lastRating.index);
                       setLastRating(undefined);
                     }}
                   >
@@ -649,6 +732,10 @@ function Practice({
                   onReveal={() => response({ revealed: true })}
                   onRate={(rating) => void rate(rating)}
                 />
+                <p className="muted flashcard-rating-hint">
+                  Rating saves and moves to the next card. “Review again”
+                  selects it for a later retry.
+                </p>
                 {r?.rating ? (
                   <p className="muted">
                     Saved rating:{" "}
@@ -672,7 +759,7 @@ function Practice({
                 </p>
               </div>
             )}
-          </>
+          </section>
         ) : null}
         <details
           className="practice-annotations"
@@ -743,11 +830,6 @@ function Practice({
             <ArrowLeft size={16} />
             Previous
           </Button>
-          {!isExam ? (
-            <span className="mono muted footer-count">
-              {position + 1} / {items.length}
-            </span>
-          ) : null}
           <div className="actions">
             {position < items.length - 1 ? (
               <Button
@@ -783,9 +865,6 @@ function Practice({
             ) : null}
           </div>
         </footer>
-        {inProgress && doc.kind === "flashcards" ? (
-          <p className="muted centered">Your ratings are saved as you go.</p>
-        ) : null}
         <details>
           <summary>Practice recovery tools</summary>
           <Field
@@ -814,11 +893,25 @@ function Practice({
           <ErrorNotice error={recoveryFileError} />
         </details>
       </main>
-      {isExam ? (
-        <aside className="exam-map-rail" aria-labelledby="exam-map-heading">
-          <h2 id="exam-map-heading">Question navigation</h2>
-          {navOpen ? null : questionMap}
-        </aside>
+      {textSizeOpen ? (
+        <Dialog title="Study text size" onClose={() => setTextSizeOpen(false)}>
+          <p>Choose a size for study text on this device.</p>
+          <div className="actions">
+            {readingSizeOptions.map(({ value, label }) => (
+              <Button
+                key={value}
+                aria-pressed={size === value}
+                onClick={() => {
+                  setSize(value);
+                  saveReadingSize(user!.id, value);
+                  setTextSizeOpen(false);
+                }}
+              >
+                {label}
+              </Button>
+            ))}
+          </div>
+        </Dialog>
       ) : null}
       {confirm ? (
         <PracticeSubmitDialog

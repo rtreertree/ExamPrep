@@ -1091,3 +1091,23 @@ test("recovers a reversal when the previous answer committed but its acknowledge
     "Original answer",
   );
 });
+
+test("adjusts study text inside practice and keeps the preference after reload", async ({
+  page,
+}) => {
+  await fixture(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/practice/original");
+  const textSize = page.getByRole("button", { name: "Study text size" });
+  await textSize.press("Enter");
+  const dialog = page.getByRole("dialog", { name: "Study text size" });
+  await dialog.getByRole("button", { name: "Extra large" }).press("Enter");
+  await expect(textSize).toBeFocused();
+  await expect(page.locator("html")).toHaveCSS("--study-scale", "1.5");
+  await page.reload();
+  await expect(page.locator("html")).toHaveCSS("--study-scale", "1.5");
+  await textSize.press("Enter");
+  await expect(
+    dialog.getByRole("button", { name: "Extra large" }),
+  ).toHaveAttribute("aria-pressed", "true");
+});

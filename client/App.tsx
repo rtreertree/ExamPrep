@@ -58,7 +58,7 @@ const SavedSetPage = lazy(() =>
   import("./features/SharedSet").then((m) => ({ default: m.SavedSetPage })),
 );
 const WorksheetPage = lazy(() => import("./features/Worksheet"));
-import { Button, ErrorNotice, LoadingRows } from "./components/ui";
+import { BrandMark, Button, ErrorNotice, LoadingRows } from "./components/ui";
 function Root() {
   const { pathname } = useLocation();
   return (
@@ -136,16 +136,20 @@ function AppShell() {
         <Compass size={20} />
         Discover
       </NavLink>
+      <NavLink to="/history" onClick={() => setOpen(false)}>
+        <History size={20} />
+        History
+      </NavLink>
+    </>
+  );
+  const accountLinks = (
+    <>
       {user?.role === "admin" && (
         <NavLink to="/admin" onClick={() => setOpen(false)}>
           <Shield size={20} />
           Admin
         </NavLink>
       )}
-      <NavLink to="/history" onClick={() => setOpen(false)}>
-        <History size={20} />
-        History
-      </NavLink>
       <NavLink
         to="/account"
         className="account-link"
@@ -161,20 +165,23 @@ function AppShell() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <aside className="sidebar frosted-navigation">
-        <div className="wordmark">Exam Prep</div>
-        <nav aria-label="Main navigation">{links}</nav>
+      <aside className="sidebar navigation-surface">
+        <BrandMark />
+        <nav aria-label="Main navigation">
+          {links}
+          {accountLinks}
+        </nav>
       </aside>
       <header
         ref={header}
-        className="mobile-header frosted-navigation"
+        className="mobile-header navigation-surface"
         onKeyDown={(event) => {
           if (event.key !== "Escape" || !open) return;
           setOpen(false);
           toggle.current?.focus();
         }}
       >
-        <span className="wordmark">Exam Prep</span>
+        <BrandMark />
         <Button
           ref={toggle}
           variant="quiet"
@@ -188,6 +195,7 @@ function AppShell() {
         {open ? (
           <nav id="mobile-navigation" aria-label="Mobile navigation">
             {links}
+            {accountLinks}
           </nav>
         ) : null}
       </header>
@@ -199,6 +207,13 @@ function AppShell() {
       >
         <Outlet />
       </main>
+      <nav
+        className="mobile-destinations navigation-surface"
+        aria-label="Main navigation"
+        hidden={open}
+      >
+        {links}
+      </nav>
     </div>
   );
 }

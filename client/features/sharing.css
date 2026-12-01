@@ -45,3 +45,17 @@
 .sharing-people small {
   display: block;
 }
+.shared-link-header {
+  padding: 12px clamp(18px, 5vw, 56px);
+}
+.shared-link-header > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.shared-link-content {
+  width: min(100%, 66rem);
+  margin-inline: auto;
+  padding: clamp(20px, 5vw, 56px);
+}

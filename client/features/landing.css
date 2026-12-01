@@ -17,7 +17,7 @@
 
 .landing {
   --landing-gutter: clamp(24px, 6.7vw, 104px);
-  --landing-rule: #45494a;
+  --landing-rule: var(--divider);
   --landing-mono: "IBM Plex Mono", ui-monospace, monospace;
   background: var(--canvas);
   min-height: 100dvh;
@@ -27,10 +27,6 @@
   width: calc(100% - var(--landing-gutter) * 2);
   max-width: 1330px;
   margin-inline: auto;
-}
-
-.landing-intro {
-  background: radial-gradient(ellipse at 80% 24%, #262e1b 0%, transparent 36%);
 }
 
 .landing-header,
@@ -105,9 +101,10 @@
 }
 
 .landing-hero {
-  min-height: 700px;
+  min-height: 560px;
   display: grid;
-  grid-template-columns: 45.5% 54.5%;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  column-gap: clamp(32px, 7vw, 106px);
   align-items: center;
   padding-block: 36px 42px;
 }
@@ -115,7 +112,7 @@
 .landing-hero h1 {
   font-size: clamp(60px, 7.65vw, 118px);
   line-height: 0.9;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.025em;
   word-spacing: 0.025em;
   overflow-wrap: normal;
 }
@@ -147,9 +144,9 @@
   gap: 10px;
   min-height: clamp(52px, 4.5vw, 69px);
   padding: 10px clamp(20px, 2.35vw, 36px);
-  border-radius: 10px;
-  background: var(--accent);
-  color: var(--on-accent);
+  border-radius: var(--radius);
+  background: var(--highlight);
+  color: var(--on-highlight);
   font-size: clamp(18px, 1.9vw, 29px);
   line-height: 1.2;
   letter-spacing: -0.035em;
@@ -159,8 +156,8 @@
 }
 
 .landing-primary:hover {
-  background: var(--accent-hover);
-  color: var(--on-accent);
+  background: var(--highlight-hover);
+  color: var(--on-highlight);
 }
 
 .landing-primary svg,
@@ -189,113 +186,31 @@
 }
 
 .landing-demo {
-  position: relative;
-  isolation: isolate;
-  aspect-ratio: 720 / 610;
+  min-width: 0;
 }
-
-.landing-orbit {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  color: #acb3a0;
-  pointer-events: none;
-}
-
-.landing-orbit ellipse {
-  transition: stroke-dashoffset 750ms var(--ease-out);
-}
-
-.landing-orbit circle {
-  transition: transform 750ms var(--ease-out);
-}
-
-.landing-demo:focus-within ellipse {
-  stroke-dashoffset: -22;
-}
-
-.landing-demo:focus-within circle {
-  transform: translate(-22px, -10px);
-}
-
-.landing-deck {
-  position: absolute;
-  inset: 21% 9% 20% 7%;
-}
-
-.landing-deck::before,
-.landing-deck::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: clamp(13px, 1.6vw, 24px);
-  transition: transform 450ms var(--ease-out);
-}
-
-.landing-deck::before {
-  background: #20251c;
-  border: 1.5px solid var(--accent);
-  transform: translateY(7%) rotate(6deg);
-}
-
-.landing-deck::after {
-  background: #303231;
-  border: 1px solid #777b72;
-  transform: translate(2%, 4%) rotate(7deg);
-}
-
 .landing-flashcard {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  border-radius: clamp(13px, 1.6vw, 24px);
-  background: transparent;
-  perspective: 1000px;
-  text-align: start;
-  transform: rotate(-6deg);
-  transition: transform 450ms var(--ease-out);
-  scroll-margin-block: 44px;
-}
-
-.landing-card-flip {
   display: block;
   width: 100%;
-  height: 100%;
-  position: relative;
-  border-radius: inherit;
-  transform-style: preserve-3d;
-  transition: transform 620ms var(--ease-in-out);
+  min-height: 300px;
+  padding: clamp(24px, 5vw, 48px);
+  border: 1px solid var(--navigation-control);
+  border-radius: var(--radius-study);
+  background: var(--navigation);
+  color: var(--text);
+  text-align: start;
+  scroll-margin-block: 24px;
+  transition: background-color var(--quick);
 }
-
-.landing-card-flip[data-revealed="true"] {
-  transform: rotateY(180deg);
+.landing-flashcard:hover {
+  background: var(--navigation-hover);
 }
-
 .landing-card-face {
   display: grid;
   grid-template-rows: auto 1fr auto;
-  position: absolute;
-  inset: 0;
-  padding: 6.4% 7%;
-  background: linear-gradient(145deg, #faf7ec, #e8e3d7);
-  color: #1e201b;
-  border: 1px solid #faf7ec;
-  border-radius: inherit;
-  box-shadow: 0 20px 45px #0006;
-  backface-visibility: hidden;
+  min-height: 230px;
+  gap: 14px;
+  animation: card-reveal var(--standard) var(--ease-out);
 }
-
-.landing-card-answer {
-  background: linear-gradient(145deg, #f3f7e0, #e6edce);
-  border-color: #f4f8e3;
-  transform: rotateY(180deg);
-}
-
 .landing-card-caption,
 .landing-card-action {
   font-family: var(--landing-mono);
@@ -305,7 +220,7 @@
 
 .landing-card-caption {
   padding-bottom: 3.5%;
-  border-bottom: 1px solid #57594d;
+  border-bottom: 1px solid var(--navigation-control);
   letter-spacing: 0.15em;
   text-transform: uppercase;
 }
@@ -348,36 +263,10 @@
   gap: 8px;
 }
 
-.landing-demo:focus-within .landing-flashcard {
-  transform: translateY(-5px) rotate(-4deg);
-}
-
-.landing-deck:focus-within::before {
-  transform: translateY(9%) rotate(8deg);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .landing-demo:hover ellipse {
-    stroke-dashoffset: -22;
-  }
-
-  .landing-demo:hover circle {
-    transform: translate(-22px, -10px);
-  }
-
-  .landing-deck:hover::before {
-    transform: translateY(9%) rotate(8deg);
-  }
-
-  .landing-flashcard:hover {
-    transform: translateY(-5px) rotate(-4deg);
-  }
-}
-
 .landing-study {
   padding-block: clamp(48px, 4vw, 62px) clamp(42px, 4.25vw, 65px);
-  background: #191c1e;
-  border-block: 1px solid #2c302f;
+  background: var(--surface);
+  border-block: 1px solid var(--divider);
 }
 
 .landing-kicker,
@@ -615,14 +504,6 @@
 }
 
 @media (max-width: 800px) {
-  .landing-intro {
-    background: radial-gradient(
-      ellipse at 65% 73%,
-      #262e1b 0%,
-      transparent 42%
-    );
-  }
-
   .landing-hero {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -752,15 +633,7 @@
 @media (prefers-reduced-motion: reduce) {
   .landing-primary:is(:hover, :focus-visible) svg,
   .landing-demo-link:is(:hover, :focus-visible) svg,
-  .landing-demo .landing-orbit circle {
+  .landing-demo-link svg {
     transform: none;
-  }
-
-  .landing-demo .landing-flashcard {
-    transform: rotate(-6deg);
-  }
-
-  .landing-demo .landing-deck::before {
-    transform: translateY(7%) rotate(6deg);
   }
 }

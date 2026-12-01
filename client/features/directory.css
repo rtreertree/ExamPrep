@@ -48,10 +48,19 @@
 }
 .directory-sections {
   align-items: center;
+  border-bottom: 1px solid var(--divider);
+  gap: 8px 20px;
+}
+.directory-sections a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 2px solid transparent;
+  text-decoration: none;
 }
 .directory-sections a[aria-current="page"] {
-  text-decoration: underline;
-  text-underline-offset: 0.4rem;
+  color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 .read-items {
   padding-inline-start: 1.8rem;

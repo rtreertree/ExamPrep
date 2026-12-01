@@ -7,12 +7,13 @@ import {
   useParams,
 } from "react-router-dom";
 import type { SetReaderData } from "../../shared/directory";
-import { Button, ErrorNotice, LoadingRows } from "../components/ui";
+import { BrandMark, Button, ErrorNotice, LoadingRows } from "../components/ui";
 import { PracticeSetup } from "../components/PracticeSetup";
 import { api, type StudySet } from "../lib/api";
 import { useAuth } from "../lib/auth";
 import { useResource } from "../lib/hooks";
 import SetReader from "./SetReader";
+import "./sharing.css";
 
 export function useRefreshOnReturn(refresh: () => void) {
   useEffect(() => {
@@ -118,10 +119,16 @@ export function SavedSetPage() {
 export default function SharedSetPage() {
   const token = useLocation().hash.slice(1);
   return (
-    <main className="workspace-main">
-      <Link to="/library">Exam Prep</Link>
-      <LinkReader key={token} token={token} />
-    </main>
+    <>
+      <header className="shared-link-header navigation-surface">
+        <Link to="/library">
+          <BrandMark />
+        </Link>
+      </header>
+      <main className="shared-link-content">
+        <LinkReader key={token} token={token} />
+      </main>
+    </>
   );
 }
 

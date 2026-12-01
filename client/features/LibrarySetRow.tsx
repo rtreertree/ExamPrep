@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Ellipsis } from "lucide-react";
+import { ArrowRight, Ellipsis, FileText, Layers } from "lucide-react";
 import type { SetOrganization } from "../../shared/listing";
-import { SurfaceLight } from "../components/SurfaceLight";
 import { Button, Menu } from "../components/ui";
 import type { StudySetMetadata } from "../lib/api";
 
@@ -26,7 +25,6 @@ type ActionProps = {
 
 export function LibrarySetRow({
   set,
-  ordinal,
   selecting,
   selected,
   showFolder,
@@ -36,14 +34,13 @@ export function LibrarySetRow({
   reorder,
   actions,
 }: ActionProps & {
-  ordinal: number;
   selecting: boolean;
   selected: boolean;
   showFolder: boolean;
   onSelect: (checked: boolean) => void;
 }) {
   return (
-    <SurfaceLight className={`set-row${selected ? " set-row-selected" : ""}`}>
+    <div className={`set-row${selected ? " set-row-selected" : ""}`}>
       {selecting ? (
         <label className="checkbox-row selection-set">
           <input
@@ -54,8 +51,8 @@ export function LibrarySetRow({
           />
         </label>
       ) : (
-        <span className="ordinal" aria-hidden="true">
-          {String(ordinal).padStart(2, "0")}
+        <span className="set-kind-icon" aria-hidden="true">
+          {set.kind === "exam" ? <FileText size={18} /> : <Layers size={18} />}
         </span>
       )}
       <Link
@@ -101,7 +98,7 @@ export function LibrarySetRow({
           actions={actions}
         />
       )}
-    </SurfaceLight>
+    </div>
   );
 }
 

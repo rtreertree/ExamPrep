@@ -1,5 +1,10 @@
 const sizes = { standard: 1, large: 1.25, "extra-large": 1.5 };
 export type ReadingSize = keyof typeof sizes;
+export const readingSizeOptions = [
+  { value: "standard", label: "Standard" },
+  { value: "large", label: "Large" },
+  { value: "extra-large", label: "Extra large" },
+] as const;
 const key = (userId: string) => `examprep-reading-size-v1:${userId}`;
 
 export function readingSize(userId: string): ReadingSize {

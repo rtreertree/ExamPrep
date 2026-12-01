@@ -795,9 +795,6 @@ export function LibraryPage() {
                   <LibrarySetRow
                     key={set.id}
                     set={set}
-                    ordinal={
-                      (resource.data?.page ?? page) * LIST_PAGE_SIZE + i + 1
-                    }
                     selecting={!!currentSelection}
                     selected={selectedIds.includes(set.id)}
                     showFolder={folder === null}

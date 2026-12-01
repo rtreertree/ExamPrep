@@ -1,7 +1,7 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { StudySuggestion } from "../../shared/studySuggestion";
-import { Button } from "../components/ui";
+import { Button, StudyMeter } from "../components/ui";
 
 export function NextStudyAction({
   suggestion,
@@ -38,11 +38,25 @@ export function NextStudyAction({
             : resuming
               ? suggestion.reviewMode
                 ? "Spaced review in progress"
-                : "Practice in progress"
+                : "Continue studying"
               : "Suggested study set"}
         </p>
         <h2 title={title}>{title}</h2>
-        <p className="muted">{detail}</p>
+      </div>
+      <div className="next-study-detail">
+        <p>{detail}</p>
+        {resuming && !assessing ? (
+          <>
+            <StudyMeter
+              value={suggestion.position + 1}
+              total={suggestion.total}
+              label="Position in saved practice"
+            />
+            <p className="next-study-saved">
+              <Check size={14} aria-hidden="true" /> Saved position
+            </p>
+          </>
+        ) : null}
       </div>
       {resuming ? (
         <Link

@@ -66,79 +66,48 @@ function SampleFlashcard() {
 
   return (
     <div className="landing-demo">
-      <svg
-        className="landing-orbit"
-        viewBox="0 0 720 610"
-        fill="none"
-        aria-hidden="true"
+      <button
+        id="sample-flashcard"
+        className="landing-flashcard"
+        type="button"
+        aria-label={revealed ? "Show question" : "Reveal answer"}
+        aria-describedby="sample-flashcard-text"
+        onClick={() => setRevealed((showAnswer) => !showAnswer)}
       >
-        <ellipse
-          cx="356"
-          cy="308"
-          rx="346"
-          ry="263"
-          transform="rotate(-16 356 308)"
-          stroke="currentColor"
-          strokeDasharray="7 8"
-          strokeLinecap="round"
-        />
-        <path
-          d="M301 0v101m-13-87h26M301 531v79m-13-14h26M690 274h30m-10-13v26"
-          stroke="currentColor"
-        />
-        <circle cx="560" cy="66" r="9" fill="var(--accent)" />
-      </svg>
-      <div className="landing-deck">
-        <button
-          id="sample-flashcard"
-          className="landing-flashcard"
-          type="button"
-          aria-label={revealed ? "Show question" : "Reveal answer"}
-          aria-describedby="sample-flashcard-text"
-          onClick={() => setRevealed((showAnswer) => !showAnswer)}
+        <span
+          className="landing-card-face"
+          key={String(revealed)}
+          aria-hidden="true"
         >
-          <span
-            className="landing-card-flip"
-            data-revealed={revealed}
-            aria-hidden="true"
-          >
-            {[false, true].map((answer) => (
-              <span
-                className={`landing-card-face${answer ? " landing-card-answer" : ""}`}
-                key={String(answer)}
-              >
-                <span className="landing-card-caption">
-                  {answer ? "Sample answer" : "Sample flashcard"}
-                </span>
-                <span className="landing-equation">
-                  <span className="landing-fraction">
-                    <i>d</i>
-                    <i>dx</i>
-                  </span>
-                  <span>
-                    (<i>x</i>
-                    <sup>2</sup>)
-                  </span>
-                  <span>=</span>
-                  <span>
-                    {answer ? (
-                      <>
-                        2<i>x</i>
-                      </>
-                    ) : (
-                      "?"
-                    )}
-                  </span>
-                </span>
-                <span className="landing-card-action">
-                  <RefreshCw size={17} />
-                  {answer ? "Show question" : "Reveal answer"}
-                </span>
-              </span>
-            ))}
+          <span className="landing-card-caption">
+            {revealed ? "Sample answer" : "Sample flashcard"}
           </span>
-        </button>
-      </div>
+          <span className="landing-equation">
+            <span className="landing-fraction">
+              <i>d</i>
+              <i>dx</i>
+            </span>
+            <span>
+              (<i>x</i>
+              <sup>2</sup>)
+            </span>
+            <span>=</span>
+            <span>
+              {revealed ? (
+                <>
+                  2<i>x</i>
+                </>
+              ) : (
+                "?"
+              )}
+            </span>
+          </span>
+          <span className="landing-card-action">
+            <RefreshCw size={17} />
+            {revealed ? "Show question" : "Reveal answer"}
+          </span>
+        </span>
+      </button>
       <p id="sample-flashcard-text" className="sr-only" aria-live="polite">
         {revealed
           ? "The derivative of x squared is two x."

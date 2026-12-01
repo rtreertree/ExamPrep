@@ -4,7 +4,7 @@
 }
 
 .discover-masthead {
-  --catalog-edge: color-mix(in srgb, var(--ambient) 52%, var(--divider));
+  --catalog-edge: var(--navigation-control);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(12.5rem, 27%);
   gap: 2.5rem;
@@ -12,7 +12,7 @@
   padding: 2.5rem;
   border: 1px solid var(--catalog-edge);
   border-radius: var(--radius-study);
-  background: color-mix(in srgb, var(--surface) 64%, var(--ambient));
+  background: var(--navigation);
 }
 
 .discover-intro h1 {

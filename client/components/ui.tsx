@@ -10,12 +10,22 @@ import {
   type ComponentPropsWithRef,
   type ReactNode,
 } from "react";
-import { X, ChevronDown, Check } from "lucide-react";
+import { X, ChevronDown, Check, BookOpen } from "lucide-react";
 import { ApiError } from "../lib/api";
 import { issuesOf, issueLabel } from "../lib/issues";
 import type { Issue } from "../../shared/json";
 import { MAX_LIST_PAGE } from "../../shared/listing";
 export const FieldIssues = createContext<Issue[]>([]);
+export function BrandMark() {
+  return (
+    <span className="wordmark">
+      <span className="wordmark-icon" aria-hidden="true">
+        <BookOpen size={18} />
+      </span>
+      Exam Prep
+    </span>
+  );
+}
 export function Button({
   variant = "secondary",
   busy,
@@ -157,6 +167,30 @@ export function LoadingRows({ label = "Loading" }: { label?: string }) {
       {[1, 2, 3].map((i) => (
         <div key={i} />
       ))}
+    </div>
+  );
+}
+export function StudyMeter({
+  value,
+  total,
+  label,
+}: {
+  value: number;
+  total: number;
+  label: string;
+}) {
+  return (
+    <div className="study-meter">
+      <progress
+        className="sr-only"
+        value={value}
+        max={total}
+        aria-label={label}
+      />
+      <span
+        aria-hidden="true"
+        style={{ transform: `scaleX(${value / total})` }}
+      />
     </div>
   );
 }
@@ -384,7 +418,7 @@ export function Dialog({
   return (
     <dialog
       ref={ref}
-      className="dialog frosted-overlay"
+      className="dialog overlay-surface"
       aria-labelledby={id}
       onCancel={(e) => {
         e.preventDefault();
@@ -456,7 +490,8 @@ export function Menu({
           key !== "ArrowDown" &&
           key !== "ArrowUp" &&
           !(menu.open && (key === "Home" || key === "End"))
-        ) return;
+        )
+          return;
 
         e.preventDefault();
         menu.open = true;
@@ -481,7 +516,7 @@ export function Menu({
         <ChevronDown size={16} />
       </summary>
       <div
-        className="menu-content frosted-overlay"
+        className="menu-content overlay-surface"
         onClick={(event) => {
           const target = event.target;
           const menu = ref.current;
@@ -489,7 +524,8 @@ export function Menu({
             !(target instanceof Element) ||
             !menu ||
             !target.closest("button:not(:disabled), a[href]")
-          ) return;
+          )
+            return;
           menu.open = false;
           menu.querySelector("summary")?.focus({ preventScroll: true });
         }}

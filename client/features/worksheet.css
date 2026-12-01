@@ -18,6 +18,8 @@
   justify-content: space-between;
   gap: 1rem;
   margin: 1.5rem 0;
+  padding: 1rem;
+  background: var(--navigation);
 }
 
 .worksheet-settings {
@@ -62,7 +64,7 @@
 }
 .worksheet-heading h2 {
   margin-top: 0.3rem;
-  font-size: 1.75rem;
+  font: 700 2.25rem / 1.1 var(--display-font);
 }
 .worksheet-items {
   padding-left: 2rem;

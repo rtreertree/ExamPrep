@@ -5,6 +5,7 @@ import { api } from "../lib/api";
 import { useAuth } from "../lib/auth";
 import {
   readingSize,
+  readingSizeOptions,
   saveReadingSize,
   type ReadingSize,
 } from "../lib/readingSize";
@@ -130,11 +131,7 @@ export function AccountPage() {
                 setSize(next);
                 if (user) saveReadingSize(user.id, next);
               }}
-              options={[
-                { value: "standard", label: "Standard" },
-                { value: "large", label: "Large" },
-                { value: "extra-large", label: "Extra large" },
-              ]}
+              options={[...readingSizeOptions]}
             />
           </Field>
         </section>

@@ -1,0 +1,236 @@
+{
+  "title": "Choose a direction for Exam Prep",
+  "question": "Compare the signed-in shell, Library, exam practice, and flashcards on desktop and mobile.",
+  "options": [
+    {
+      "id": "lab-notes",
+      "label": "Lab Notes",
+      "kicker": "LAB NOTES",
+      "lineage": "University lab records",
+      "thesis": "A workspace organized around the current study session and its confirmed save.",
+      "palette": [
+        "#edf1ed",
+        "#ffffff",
+        "#153d3b",
+        "#257068",
+        "#a24120"
+      ],
+      "materials": [
+        "Porcelain work surface",
+        "Ruled records",
+        "Teal instrument panels"
+      ],
+      "viewport": "Top navigation, a full-width resume record, and a Library with filters beside the set list. Practice pairs a white study sheet with a compact status rail. Mobile stacks the same content.",
+      "risk": "Dense instrumentation can distract if the status rail grows.",
+      "raised": [
+        {
+          "from": "ticket",
+          "raise": "Keep question position and save status anchored as the student moves through an attempt."
+        },
+        {
+          "from": "monochrome",
+          "raise": "Use strong scale and section rules so labels remain scannable with the accent removed."
+        },
+        {
+          "from": "timetable",
+          "raise": "Give each status cell a fixed column and keep study prose on a fully opaque surface."
+        },
+        {
+          "from": "catalog",
+          "raise": "Make a single study object dominate each focus screen."
+        },
+        {
+          "from": "concourse",
+          "raise": "Keep list columns aligned as content changes, with an explicit mobile reading order."
+        }
+      ],
+      "comp": ".impeccable/mocks/decision/lab-notes.webp"
+    },
+    {
+      "id": "reading-room",
+      "label": "Reading Room",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "University course reserves",
+      "thesis": "A catalog for finding your material and a quiet reading view for working through it.",
+      "palette": [
+        "#f1ebf5",
+        "#fdfafd",
+        "#301d3b",
+        "#632e75",
+        "#e8d9ee"
+      ],
+      "materials": [
+        "Aubergine book cloth",
+        "Lilac endpaper",
+        "Ruled catalog cards"
+      ],
+      "viewport": "A plum navigation rail, an indexed set list, and a reserve slip for resuming practice. Exam prompts and flashcards get generous measures and clear reading hierarchy.",
+      "risk": "The library metaphor is familiar, and large type needs careful wrapping on small screens.",
+      "comp": ".impeccable/mocks/decision/reading-room.webp"
+    },
+    {
+      "id": "campus-signs",
+      "label": "Campus Wayfinding",
+      "verdict": "competitive",
+      "lineage": "Campus signs and international terminal wayfinding",
+      "thesis": "Each screen makes the current location and the available next action obvious.",
+      "palette": [
+        "#161820",
+        "#1f2638",
+        "#afc4ff",
+        "#f5a28f",
+        "#eeedf2"
+      ],
+      "materials": [
+        "Matte ink study surfaces",
+        "Cool blue actions",
+        "Coral position and resume cues"
+      ],
+      "viewport": "Desktop keeps labeled destinations in the header. Mobile adds a bottom destination bar. In practice a compact progress line and page position sit above the reading surface.",
+      "case": "Strongest for finding the next action. The campus-sign language is less personal than a lab record.",
+      "risk": "Color stays most useful when reserved for controls and progress.",
+      "hero": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-terminal-yellow-wayfinding-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-terminal-yellow-wayfinding.webp",
+      "comp": ".impeccable/mocks/decision/campus-signs.webp"
+    },
+    {
+      "id": "ticket",
+      "label": "Ticket Wallet",
+      "verdict": "declined",
+      "lineage": "Sequential airline coupons",
+      "thesis": "Represent each question as a leg in a session.",
+      "palette": [
+        "#f9f8f2",
+        "#1e3154",
+        "#a93834"
+      ],
+      "materials": [
+        "Ruled coupon stock",
+        "Carbon copy"
+      ],
+      "viewport": "A numbered coupon for each question.",
+      "risk": "A sequential wallet misrepresents freely navigable questions and sets.",
+      "case": "Weak fit for a personal library and less clear for jumping across questions.",
+      "kept": "Anchored position and save status.",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-jet-age-ticket-wallet-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/vernacular-ephemera-jet-age-ticket-wallet.webp"
+    },
+    {
+      "id": "monochrome",
+      "label": "Monochrome Product Grid",
+      "verdict": "declined",
+      "lineage": "Claim-and-proof software layouts",
+      "thesis": "Pair each action with the evidence it needs.",
+      "palette": [
+        "#f8f8f8",
+        "#222222",
+        "#335b7e"
+      ],
+      "materials": [
+        "Neutral scale",
+        "Thin control rules"
+      ],
+      "viewport": "A neutral grid that pairs each set title with its metadata.",
+      "risk": "Claim-and-proof pairs add repeated reading to routine study tasks.",
+      "case": "Generic for the audience and a poor fit for dense work.",
+      "kept": "Hierarchy that survives without color.",
+      "hero": "https://impeccable.style/worlds/cards/digital-design-canon-monochrome-product-marketing-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/digital-design-canon-monochrome-product-marketing.webp"
+    },
+    {
+      "id": "timetable",
+      "label": "Timetable Slide Rack",
+      "verdict": "declined",
+      "lineage": "Pocket timetables and acetate rulers",
+      "thesis": "A lateral sequence of study items with fixed-position state.",
+      "palette": [
+        "#e4ad31",
+        "#2f363c",
+        "#fff7db"
+      ],
+      "materials": [
+        "Tinted slides",
+        "Opaque reading panels"
+      ],
+      "viewport": "Question and library entries arranged as lateral slides.",
+      "risk": "A single-size type system and horizontal structure compete with long prose and adjustable study text.",
+      "case": "Transport imagery feels remote from studying and lateral travel weakens scanning.",
+      "kept": "Fixed state cells and opaque reading surfaces.",
+      "hero": "https://impeccable.style/worlds/cards/rw-timetable-slide-rack-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/rw-timetable-slide-rack.webp"
+    },
+    {
+      "id": "catalog",
+      "label": "Numbered Record Catalog",
+      "verdict": "declined",
+      "lineage": "Factory-era record sleeves",
+      "thesis": "Give each set an indexed identity and a single focus surface.",
+      "palette": [
+        "#161616",
+        "#f5f4ee",
+        "#587b84"
+      ],
+      "materials": [
+        "Black stock",
+        "Printed color codes"
+      ],
+      "viewport": "A numbered index that opens to one dominant study object.",
+      "risk": "Codes make titles and progress harder to scan by touch and keyboard.",
+      "case": "The coded catalog has weak audience fit and hides familiar study terms.",
+      "kept": "One study object dominates the focus view.",
+      "hero": "https://impeccable.style/worlds/cards/brand-identity-canon-saville-catalog-sleeve-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/brand-identity-canon-saville-catalog-sleeve.webp"
+    },
+    {
+      "id": "concourse",
+      "label": "Concourse Board",
+      "verdict": "declined",
+      "lineage": "Split-flap departure boards",
+      "thesis": "A fixed-column board for checking set and attempt status.",
+      "palette": [
+        "#20242a",
+        "#f8f8f7",
+        "#d99332"
+      ],
+      "materials": [
+        "Matte flap faces",
+        "Fixed-width grid"
+      ],
+      "viewport": "Study sets in dense, fixed-column rows.",
+      "risk": "Equal-rank rows and changing characters compete with careful reading.",
+      "case": "The public information board feels impersonal and overweights status.",
+      "kept": "Stable columns and a deliberate phone reading order.",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-split-flap-concourse-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/signals-instruments-split-flap-concourse.webp"
+    }
+  ],
+  "reroll": {
+    "registers": [
+      "safer",
+      "bolder"
+    ]
+  },
+  "buildPath": {
+    "value": "comp",
+    "toggle": true
+  },
+  "canon": true,
+  "canonCard": {
+    "label": "Classic Workspace",
+    "thesis": "A familiar light study app with a sidebar, simple panels, and blue actions.",
+    "palette": [
+      "#f6f8fb",
+      "#ffffff",
+      "#1a2540",
+      "#2357b4"
+    ],
+    "materials": [
+      "Subtle borders",
+      "White utility panels"
+    ],
+    "viewport": "A conventional sidebar and single-column catalog. Practice centers each prompt with progress and navigation in the header and footer.",
+    "risk": "Familiar and easy to scan, with a less distinct identity.",
+    "comp": ".impeccable/mocks/decision/classic.webp"
+  },
+  "steer": true
+}

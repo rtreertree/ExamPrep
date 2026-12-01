@@ -2239,7 +2239,11 @@ test.describe("History organization", () => {
     await page
       .getByRole("link", { name: "Resume practice", exact: false })
       .click();
-    await page.getByRole("link", { name: "History", exact: true }).click();
+    await expect(page).toHaveURL(/\/practice\/attempt$/);
+    await page
+      .getByRole("banner")
+      .getByRole("link", { name: "History", exact: true })
+      .click();
     await expect(page).toHaveURL(/group=set&groupPage=1/);
     await expect(group).toHaveAttribute("aria-expanded", "true");
     await expect(

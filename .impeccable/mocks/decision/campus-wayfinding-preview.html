@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam Prep · Campus Wayfinding preview</title>
+<style>
+:root {
+  color-scheme: dark;
+  --page: #191b20;
+  --reading: #22262d;
+  --rail: #253963;
+  --rail-active: #d6e2ff;
+  --rail-text: #f5f4f2;
+  --rail-muted: #c2d0ee;
+  --text: #f1eeea;
+  --muted: #babec5;
+  --line: #424854;
+  --control: #777f8e;
+  --action: #b9ceff;
+  --on-action: #202b46;
+  --action-surface: #2a354d;
+  --marker: #ff967a;
+  --on-marker: #2b1917;
+  --rail-hover: color-mix(in srgb, var(--rail), var(--rail-active) 15%);
+  --rail-rule: color-mix(in srgb, var(--rail), var(--rail-muted) 55%);
+  --action-hover: color-mix(in srgb, var(--action), var(--text) 45%);
+  --marker-hover: color-mix(in srgb, var(--marker), var(--text) 22%);
+  --marker-rule: color-mix(in srgb, var(--marker), var(--on-marker) 52%);
+  --marker-track: color-mix(in srgb, var(--marker), var(--on-marker) 31%);
+  --feedback-time: 140ms;
+  --settle-time: 230ms;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --sign-font: "DIN Condensed", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  --font: system-ui, sans-serif;
+  font: 15px/1.55 var(--font);
+  background: var(--page);
+  color: var(--text);
+}
+:root[data-palette="plum-amber"] {
+  --page:#201b22; --reading:#2b232e; --rail:#4d3355; --rail-active:#efd9f7; --rail-muted:#e2cce9;
+  --muted:#c7b9c8; --line:#514555; --control:#918394; --action:#e7ccfa; --on-action:#2b1735; --action-surface:#3b2e47;
+  --marker:#ffc174; --on-marker:#2d1d15;
+}
+:root[data-palette="teal-tangerine"] {
+  --page:#172125; --reading:#203033; --rail:#214d4c; --rail-active:#cdf3e8; --rail-muted:#c8eadf;
+  --muted:#b5c8c9; --line:#44585a; --control:#809999; --action:#abe4d4; --on-action:#122f2d; --action-surface:#24413f;
+  --marker:#ffa56e; --on-marker:#2d1b16;
+}
+:root[data-palette="wine-aqua"] {
+  --page:#211d21; --reading:#2b2329; --rail:#623646; --rail-active:#f4d7e0; --rail-muted:#eacbd7;
+  --muted:#c9bcc3; --line:#59454f; --control:#9a8590; --action:#fad0df; --on-action:#341e27; --action-surface:#472e3b;
+  --marker:#a1ece1; --on-marker:#15312f;
+}
+:root[data-palette="forest-lilac"] {
+  --page:#1b211d; --reading:#262f26; --rail:#384c31; --rail-active:#e2efd4; --rail-muted:#d3dfca;
+  --muted:#c3cbbd; --line:#475446; --control:#879982; --action:#d4eab5; --on-action:#26301e; --action-surface:#333e2c;
+  --marker:#ceb8ff; --on-marker:#261b39;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, p { margin: 0; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button, summary { cursor: pointer; }
+button:disabled { cursor: default; color: var(--muted); opacity: .58; }
+a { color: inherit; }
+a, button, summary, input { touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--action); outline-offset: 4px; }
+::selection { background: var(--action); color: var(--on-action); }
+[hidden] { display: none !important; }
+.icon { width: 19px; height: 19px; flex: none; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.review { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; min-height: 50px; padding: 8px 24px; background: #101218; color: #d8dce5; border-bottom: 1px solid #414775; font-size: 13px; }
+.review-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.review label { display: flex; align-items: center; gap: 9px; }
+.review select { max-width: 100%; padding: 4px 10px; background: #292e3a; border: 1px solid var(--control); border-radius: 4px; }
+body[data-capture] .review { display: none; }
+.frame { min-height: calc(100dvh - 50px); display: grid; grid-template-columns: 208px minmax(0, 1fr); }
+body[data-capture] .frame { min-height: 100dvh; }
+.sign-rail { position: sticky; top: 0; align-self: start; display: flex; flex-direction: column; height: 100%; max-height: 100dvh; min-height: 390px; background: var(--rail); color: var(--rail-text); padding: 26px 16px 20px; }
+.brand { display: flex; align-items: center; gap: 10px; padding-inline: 8px; font-size: 18px; line-height: 1.2; letter-spacing: -.025em; font-weight: 650; white-space: nowrap; }
+.brand-icon { display: grid; place-items: center; width: 32px; height: 32px; background: var(--rail-active); color: var(--on-action); border-radius: 3px; }
+.rail-links { display: grid; gap: 5px; margin-top: 48px; }
+.rail-links a, .account-link, .back-link { display: flex; align-items: center; min-height: 44px; gap: 10px; padding: 8px 12px; color: var(--rail-text); text-decoration: none; font-weight: 560; }
+.rail-links a:hover, .account-link:hover, .back-link:hover { background: var(--rail-hover); }
+.rail-links a[aria-current] { background: var(--rail-active); color: var(--on-action); }
+.rail-links a[aria-current]::after { content: ""; width: 8px; height: 8px; margin: 0 3px 0 auto; transform: rotate(-45deg); border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; }
+.account-link { margin-top: auto; }
+.icon-button { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid transparent; background: transparent; border-radius: 3px; }
+.button { display: inline-flex; gap: 8px; align-items: center; justify-content: center; min-height: 44px; padding: 8px 13px; border: 1px solid var(--control); border-radius: 3px; background: transparent; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.button:hover:not(:disabled), .icon-button:hover { background: var(--reading); }
+.button.primary {
+  --button-fill: var(--action);
+  --button-ink: var(--on-action);
+  --button-hover: var(--action-hover);
+  color: var(--button-ink);
+  background: var(--button-fill);
+  border-color: var(--button-fill);
+}
+.button.primary.marker-action {
+  --button-fill: var(--marker);
+  --button-ink: var(--on-marker);
+  --button-hover: var(--marker-hover);
+}
+.button.primary:hover:not(:disabled) { background: var(--button-hover); border-color: var(--button-hover); }
+.button.quiet { border-color: transparent; }
+.button.quiet:hover:not(:disabled) { color: var(--action); }
+.page { width: min(100%,1280px); padding: 47px 54px 56px; margin-inline: auto; }
+.page-header { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 25px; }
+.page-header h1 { font: 700 clamp(49px,5vw,70px)/1 var(--sign-font); letter-spacing: -.025em; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.resume { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,.7fr) auto; gap: 22px; min-height: 174px; align-items: center; padding: 24px 27px; background: var(--marker); color: var(--on-marker); }
+.resume h2 { font-size: 14px; font-weight: 650; margin-bottom: 8px; }
+.resume h3 { font: 700 clamp(35px,4.15vw,57px)/1.03 var(--sign-font); overflow-wrap: anywhere; }
+.resume-status { min-width: 0; display: grid; gap: 7px; border-left: 1px solid var(--marker-rule); padding-left: 22px; }
+.resume-status strong { font-size: 16px; font-weight: 650; }
+.resume-status .saved { color: var(--on-marker); }
+.resume-button { min-width: 102px; background: var(--on-marker); color: var(--text); border-color: var(--on-marker); }
+.resume-button:hover:not(:disabled) { background: color-mix(in srgb, var(--on-marker), var(--marker) 14%); }
+.resume :focus-visible { outline-color: var(--on-marker); }
+.meter { position: relative; height: 5px; overflow: hidden; background: #4a515e; }
+.meter progress { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.meter-fill { display: block; width: 100%; height: 100%; background: var(--marker); transform: scaleX(var(--meter-value)); transform-origin: left; }
+.resume .meter { background: var(--marker-track); }
+.resume .meter-fill { background: var(--on-marker); }
+.library-index { margin-top: 35px; }
+.index-head { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.index-title { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+.index-title h2 { font-size: 19px; font-weight: 650; }
+.index-title small { font-size: 13px; color: var(--muted); }
+.index-tools { display: flex; align-items: end; gap: 18px; margin-top: 13px; border-bottom: 1px solid var(--line); }
+.search-label { display: block; flex: 1; min-width: 0; padding-bottom: 10px; font-size: 13px; }
+.search-label > span:first-child { display: block; margin-bottom: 4px; font-weight: 600; }
+.search-field { display: flex; align-items: center; gap: 8px; background: var(--reading); border: 1px solid var(--control); border-radius: 3px; padding: 0 10px; }
+.search-field:focus-within { outline: 2px solid var(--action); outline-offset: 2px; }
+.search-field input { padding: 0; width: 100%; min-width: 0; min-height: 42px; background: transparent; border: none; outline: none; font-size: 16px; }
+.search-field input::placeholder { color: var(--muted); opacity: 1; }
+.filters { display: flex; gap: 4px; flex-wrap: wrap; }
+.filters .button { padding-inline: 10px; font-size: 13px; border-color: transparent; }
+.view .button[aria-pressed=true] { background: var(--action-surface); color: var(--action); }
+.formats .button { border-radius: 0; border-width: 0 0 2px; margin-bottom: -1px; }
+.formats .button[aria-pressed=true] { color: var(--action); border-bottom-color: var(--action); }
+.sets { list-style: none; margin: 0; padding: 0; }
+.set { display: grid; grid-template-columns: 38px minmax(0,1fr) minmax(88px,.58fr) auto 44px; align-items: center; gap: 12px; min-height: 78px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.set-symbol { display: grid; place-items: center; width: 38px; height: 38px; background: var(--action-surface); color: var(--action); border-radius: 3px; }
+.set-title { font-size: 17px; font-weight: 620; line-height: 1.22; overflow-wrap: anywhere; }
+.set-meta { color: var(--muted); font-size: 13px; }
+.set .practice { color: var(--action); }
+.empty { padding: 24px 0; color: var(--muted); }
+.study-frame { grid-template-columns: 246px minmax(0,1fr); }
+.study-rail { padding: 23px 23px 20px; }
+.back-link { padding-inline: 0; align-self: start; }
+.study-title { margin: 34px 0 13px; font: 700 36px/1.04 var(--sign-font); overflow-wrap: anywhere; }
+.saved { display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 1.4; color: var(--rail-muted); }
+.saved .icon { width: 15px; height: 15px; }
+.study-rail-tools { margin-top: 35px; border-top: 1px solid var(--rail-rule); padding-top: 18px; }
+.study-rail-tools h2 { font-size: 14px; margin-bottom: 9px; font-weight: 650; }
+.map { display: flex; flex-wrap: wrap; gap: 7px; }
+.map-cell { display: grid; place-items: center; min-width: 44px; height: 44px; background: transparent; border: 1px solid var(--rail-rule); border-radius: 3px; font-variant-numeric: tabular-nums; }
+.map-cell:hover { background: var(--rail-hover); }
+.map-cell[aria-current] { background: var(--marker); color: var(--on-marker); border-color: var(--marker); font-weight: 700; }
+.text-size { padding-inline: 0; margin-top: 12px; }
+.mobile-study-tools { display: none; }
+.study { --study-scale: 1; padding-top: 42px; }
+.study[data-size=large] { --study-scale: 1.18; }
+.study[data-size=extra] { --study-scale: 1.36; }
+.route { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 15px; border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 25px; }
+.route-number { display: grid; place-items: center; width: 62px; height: 62px; background: var(--marker); color: var(--on-marker); font: 700 40px/1 var(--sign-font); padding-top: 6px; font-variant-numeric: tabular-nums; }
+.route-detail { display: grid; gap: 5px; max-width: 420px; }
+.route-detail h2 { font-size: 15px; font-weight: 650; }
+.route-detail span { font-size: 13px; font-weight: 450; color: var(--muted); }
+.timer { display: flex; align-items: center; gap: 6px; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 15px; }
+.working-area { width: min(100%,880px); }
+.question-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.content-type { color: var(--muted); font-size: 14px; font-weight: 570; }
+.question-header .button { color: var(--muted); padding-inline: 6px; font-size: 13px; }
+.prompt { margin: 10px 0 25px; font-size: calc(clamp(27px,3.3vw,45px) * var(--study-scale)); line-height: 1.36; font-weight: 490; letter-spacing: -.025em; max-width: 34ch; }
+math { font-size: 1.16em; }
+.answers { margin: 0; padding: 0; border: none; display: grid; }
+.answer { display: grid; grid-template-columns: 20px 22px minmax(0,1fr); gap: 12px; align-items: center; min-height: 56px; padding: 8px 12px; border-block-start: 1px solid var(--line); cursor: pointer; }
+.answer:last-child { border-block-end: 1px solid var(--line); }
+.answer input { width: 17px; height: 17px; margin: 0; accent-color: var(--action); }
+.answer:has(:checked) { background: var(--action-surface); box-shadow: inset 2px 0 var(--action); }
+.answer:has(:focus-visible) { outline: 2px solid var(--action); outline-offset: -2px; }
+.answer span { min-width: 0; }
+.answer math { font-size: calc(20px * var(--study-scale)); }
+.option-label { color: var(--muted); font-weight: 600; }
+.notes { margin-top: 15px; color: var(--muted); }
+.notes summary { min-height: 44px; padding: 9px 0; cursor: pointer; font-weight: 600; font-size: 14px; }
+.notes label, .written-answer { display: grid; gap: 6px; color: var(--muted); }
+textarea { min-width: 0; min-height: 95px; width: 100%; resize: vertical; padding: 11px; background: var(--reading); border: 1px solid var(--control); border-radius: 3px; color: var(--text); font-size: 16px; }
+.study-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 15px; margin-top: 16px; border-top: 1px solid var(--line); }
+.study-footer .finish { margin-left: auto; }
+.study-footer .finish.quiet { color: var(--action); }
+.card { display: grid; align-content: center; justify-items: start; gap: 14px; min-height: 294px; padding: 34px 38px; background: var(--action-surface); border-radius: 12px; }
+.card .content-type { color: var(--action); }
+.card .prompt { font-size: calc(clamp(27px,3.15vw,42px) * var(--study-scale)); margin: 0; max-width: 30ch; text-wrap: balance; }
+.card-answer { font-size: calc(16px * var(--study-scale)); min-width: 0; max-width: 100%; }
+.equation { font-size: calc(clamp(23px,3.1vw,40px) * var(--study-scale)); line-height: 1.65; max-width: 100%; overflow: auto; }
+.card-controls { margin-top: 12px; }
+dialog { background: var(--reading); color: var(--text); max-width: min(410px,calc(100vw - 32px)); border: 1px solid var(--control); padding: 22px; border-radius: 12px; }
+dialog::backdrop { background: #0b1018b8; }
+dialog h2 { font-size: 20px; margin-bottom: 12px; }
+dialog form { margin-top: 14px; }
+dialog [aria-pressed=true] { background: var(--action); color: var(--on-action); }
+.skip { position: absolute; left: 12px; top: 12px; z-index: 3; padding: 8px; color: var(--on-action); background: var(--action); transform: translateY(-160px); }
+.skip:focus { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.button, .icon-button, .map-cell, .rail-links a, .account-link, .back-link, .answer) {
+    transition: background-color var(--feedback-time) ease, border-color var(--feedback-time) ease, color var(--feedback-time) ease;
+  }
+  .button { transition-property: background-color, border-color, color, transform; }
+  .button:active:not(:disabled) { transform: translateY(1px); }
+  :is(.button, .back-link) [data-icon="right"], .back-link [data-icon="left"] { transition: transform var(--feedback-time) var(--ease-out); }
+  .button:focus-visible [data-icon="right"] { transform: translateX(3px); }
+  .back-link:focus-visible [data-icon="left"] { transform: translateX(-3px); }
+  .meter-fill { transition: transform var(--settle-time) var(--ease-out); }
+  dialog[open] { animation: dialog-open 180ms var(--ease-out); }
+  dialog[open]::backdrop { animation: backdrop-open 150ms ease-out; }
+  @keyframes dialog-open {
+    from { opacity: .5; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes backdrop-open { from { opacity: 0; } to { opacity: 1; } }
+}
+@media (hover: hover) and (pointer: fine) {
+  .set:hover, .set:has(:focus-visible) { background: color-mix(in srgb, var(--page), var(--reading) 65%); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .set { transition: background-color var(--feedback-time) ease; }
+  .button:hover:not(:disabled) [data-icon="right"] { transform: translateX(3px); }
+  .back-link:hover [data-icon="left"] { transform: translateX(-3px); }
+}
+@media (max-width: 1140px) {
+  .page { padding-inline: 32px; }
+  .set { grid-template-columns: 38px minmax(0,1fr) auto 44px; }
+  .set .set-meta { grid-column: 2; grid-row: 2; }
+  .set .set-symbol { grid-row: 1/span 2; }
+  .set .practice { grid-column: 3; grid-row: 1/span 2; }
+  .set .more { grid-column: 4; grid-row: 1/span 2; }
+  .set { row-gap: 0; }
+}
+@media (max-width: 880px) {
+  .workspace, .study-frame { grid-template-columns: minmax(0,1fr); grid-template-rows: auto 1fr; }
+  .sign-rail { position: static; min-height: 54px; max-height: none; height: auto; padding: 8px 16px; }
+  .workspace .sign-rail { flex-direction: row; align-items: center; justify-content: space-between; }
+  .brand { padding: 0; font-size: 17px; }
+  .brand-icon { width: 28px; height: 28px; }
+  .account-link { min-width: 44px; justify-content: center; padding: 5px; margin: 0; }
+  .account-link span { display: none; }
+  .rail-links { position: fixed; z-index: 1; inset: auto 0 0; display: grid; grid-template-columns: repeat(3,1fr); gap: 0; margin: 0; background: var(--rail); border-top: 1px solid var(--rail-rule); padding: 0 8px env(safe-area-inset-bottom,0px); }
+  .rail-links a { justify-content: center; flex-direction: column; gap: 3px; min-height: 58px; padding: 5px; font-size: 12px; }
+  .rail-links a[aria-current] { color: var(--rail-active); background: var(--rail-hover); box-shadow: inset 0 2px var(--rail-active); }
+  .rail-links a[aria-current]::after { display: none; }
+  .rail-links a:focus-visible { outline-offset: -5px; }
+  .workspace .page { padding-bottom: calc(78px + env(safe-area-inset-bottom,0px)); }
+  html:has(.workspace) { scroll-padding-bottom: 78px; }
+  .study-rail { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 2px 12px; }
+  .study-title { margin: 0; font: 650 17px/1.25 var(--font); }
+  .study-rail .saved { grid-column: 1 / -1; padding-bottom: 2px; }
+  .study-rail-tools { display: none; }
+  .mobile-study-tools { display: flex; gap: 5px; justify-content: flex-end; align-items: center; }
+  .mobile-study-tools .button { font-size: 13px; padding-inline: 8px; }
+  .study { padding-top: 22px; }
+}
+@media (max-width: 560px) {
+  .page { padding: 23px 16px 28px; }
+  .page-header { align-items: start; gap: 9px; margin-bottom: 16px; }
+  .page-header h1 { font-size: 48px; }
+  .actions .button { font-size: 13px; }
+  .resume { grid-template-columns: minmax(0,1fr) auto; gap: 10px 8px; padding: 15px; min-height: 0; }
+  .resume h2 { font-size: 12px; margin-bottom: 4px; }
+  .resume h3 { font-size: 38px; }
+  .resume-status { grid-column: 1; grid-row: 2; border: 0; padding: 0; gap: 4px; }
+  .resume-status strong { font-size: 13px; }
+  .resume-button { grid-column: 2; grid-row: 1 / span 2; min-width: 0; padding-inline: 9px; font-size: 13px; }
+  .library-index { margin-top: 22px; }
+  .index-head { gap: 6px; }
+  .index-title { gap: 6px; }
+  .index-title h2 { font-size: 17px; }
+  .index-title small { font-size: 12px; }
+  .index-tools { flex-direction: column; align-items: stretch; gap: 0; margin-top: 6px; }
+  .search-label { padding-bottom: 3px; }
+  .filters .button { min-height: 44px; padding-inline: 7px; }
+  .set { gap: 0 6px; min-height: 68px; grid-template-columns: 31px minmax(0,1fr) auto 44px; }
+  .set-symbol { width: 31px; height: 31px; }
+  .set-title { font-size: 15px; }
+  .set-meta { font-size: 12px; }
+  .set .practice { font-size: 12px; padding-inline: 4px; gap: 4px; }
+  .set .practice .icon { width: 14px; height: 14px; }
+  .route { gap: 8px; margin-bottom: 15px; padding-bottom: 11px; }
+  .route-number { width: 43px; height: 46px; font-size: 31px; }
+  .route-detail h2 { font-size: 13px; }
+  .route-detail span { font-size: 12px; }
+  .timer { font-size: 13px; gap: 3px; }
+  .timer .icon { width: 14px; }
+  .route-controls { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 4px; }
+  .route-controls .button { margin: 0; }
+  .prompt { font-size: calc(27px * var(--study-scale)); margin: 8px 0 18px; }
+  .answer { min-height: 52px; }
+  .card { min-height: 235px; gap: 9px; padding: 23px; }
+  .card .prompt { font-size: calc(26px * var(--study-scale)); }
+  .card-controls .button { flex: 1; }
+  .study-footer .button { font-size: 12px; padding-inline: 6px; gap: 4px; }
+  .study-footer .icon { width: 14px; }
+}
+</style>
+</head>
+<body>
+<header class="review">
+  <strong>Exam Prep · Design preview</strong>
+  <div class="review-controls">
+    <label for="palette">Palette
+      <select id="palette" aria-label="Palette">
+        <option value="blue-coral">Blue &amp; Coral (current)</option>
+        <option value="plum-amber">Plum &amp; Amber</option>
+        <option value="teal-tangerine">Teal &amp; Tangerine</option>
+        <option value="wine-aqua">Wine &amp; Aqua</option>
+        <option value="forest-lilac">Forest &amp; Lilac</option>
+      </select>
+    </label>
+    <label for="screen">Screen
+      <select id="screen" aria-label="Screen">
+        <option value="library">Library</option>
+        <option value="exam">Exam practice</option>
+        <option value="flash">Flashcard practice</option>
+      </select>
+    </label>
+  </div>
+</header>
+<div id="app"></div>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<script>
+const icons = {
+  book:'<path d="M3 5h5a4 4 0 0 1 4 4v12a4 4 0 0 0-4-4H3zM21 5h-5a4 4 0 0 0-4 4v12a4 4 0 0 1 4-4h5z"/>',
+  compass:'<circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/>',
+  history:'<path d="M3 11a9 9 0 1 1 2.5 7M3 5v6h6m3-4v5l3 2"/>',
+  user:'<circle cx="12" cy="7" r="3.2"/><path d="M5 21v-3a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v3"/>',
+  file:'<path d="M6 3h8l4 5v13H6zm8 0v6h4M9 13h6m-6 4h5"/>',
+  cards:'<rect x="5" y="7" width="15" height="12" rx="2"/><path d="M16 4H5a3 3 0 0 0-3 3v7m7-1h7"/>',
+  up:'<path d="M12 15V3m-4 4 4-4 4 4M4 14v6h16v-6"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  search:'<circle cx="10.8" cy="10.8" r="6.4"/><path d="m16 16 4 4"/>',
+  more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+  right:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
+  left:'<path d="M20 12H5m6-6-6 6 6 6"/>',
+  check:'<path d="m4 12 5 5L20 6"/>',
+  list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.1M4 12h.1M4 18h.1"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  flag:'<path d="M5 21V4c4-4 9 4 14 0v10c-5 4-10-4-14 0"/>',
+  eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/>'
+};
+const icon=name=>'<svg class="icon" data-icon="'+name+'" viewBox="0 0 24 24" aria-hidden="true">'+icons[name]+'</svg>';
+const app=document.querySelector('#app');
+const screenSelect=document.querySelector('#screen');
+const paletteSelect=document.querySelector('#palette');
+const dialog=document.querySelector('#dialog');
+const params=new URLSearchParams(location.search);
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const studyEasing='cubic-bezier(.16, 1, .3, 1)';
+if(params.has('capture')) document.body.dataset.capture='';
+function applyPalette(requested) {
+  const palette=[...paletteSelect.options].some(option=>option.value===requested)?requested:'blue-coral';
+  document.documentElement.dataset.palette=palette;
+  paletteSelect.value=palette;
+}
+const sets=[
+  {title:'Calculus practice', page:'exam', type:'Exams', detail:'Exam · 3 questions', glyph:'file'},
+  {title:'Derivative rules', page:'flash', type:'Flashcards', detail:'Flashcards · 2 cards', glyph:'cards'}
+];
+const examPrompts=[
+  'Evaluate <math aria-label="the integral from zero to one of x squared, d x"><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><msup><mi>x</mi><mn>2</mn></msup><mi>d</mi><mi>x</mi></math>.',
+  'Differentiate <math><msup><mi>x</mi><mn>3</mn></msup></math> using the power rule and show your substitution.',
+  'What is the derivative of a constant function?'
+];
+const choices=[
+  '<math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>',
+  '<math><mfrac><mn>1</mn><mn>3</mn></mfrac></math>',
+  '<math><mn>1</mn></math>'
+];
+const fronts=['What is the product rule for differentiable functions <i>f</i> and <i>g</i>?','What is the derivative of a constant function?'];
+const backs=[
+  '<p>For differentiable <i>f</i> and <i>g</i></p><div class="equation"><math><mfrac><mi>d</mi><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>(</mo><mi>f</mi><mi>g</mi><mo>)</mo><mo>=</mo><msup><mi>f</mi><mo>′</mo></msup><mi>g</mi><mo>+</mo><mi>f</mi><msup><mi>g</mi><mo>′</mo></msup></math></div>',
+  '<p>The derivative is <math><mn>0</mn></math>.</p>'
+];
+const sizes=[['default','Default'],['large','Large'],['extra','Extra large']];
+let screen='library', position=0, revealed=false, readingSize='default';
+let format='All', folders=false, query='';
+let selectedAnswer=1;
+const writtenAnswers={}, notes={}, ratings={}, flags={};
+function action(label, key, {kind='', before='', after='', attrs=''}={}) {
+  return '<button type="button" class="button '+kind+'" data-action="'+key+'" '+attrs+'>'+(before?icon(before):'')+label+(after?icon(after):'')+'</button>';
+}
+function progress(value,total,label) {
+  return '<div class="meter" style="--meter-value:'+value/total+'"><progress value="'+value+'" max="'+total+'" aria-label="'+label+'"></progress><span class="meter-fill" aria-hidden="true"></span></div>';
+}
+function saved() { return '<span class="saved">'+icon('check')+'Saved to your account</span>'; }
+function rows() {
+  const shown=folders?[]:sets.filter(set=>(format==='All'||set.type===format)&&set.title.toLowerCase().includes(query.toLowerCase().trim()));
+  const html=shown.length?shown.map(set=>'<li class="set"><span class="set-symbol">'+icon(set.glyph)+'</span><h3 class="set-title">'+set.title+'</h3><span class="set-meta">'+set.detail+'</span>'+
+    action('Practice',set.page,{kind:'quiet practice',after:'right',attrs:'aria-label="Practice '+set.title+'"'})+
+    '<button class="icon-button more" type="button" data-action="sample" aria-label="More actions for '+set.title+'">'+icon('more')+'</button></li>').join(''):
+    '<li class="empty">'+(folders?'No folders in this sample library.':'No sets match the current filters.')+'</li>';
+  return {html,count:shown.length};
+}
+function library() {
+  return '<div class="frame workspace"><a class="skip" href="#main">Skip to content</a><header class="sign-rail"><div class="brand"><span class="brand-icon">'+icon('book')+'</span>Exam Prep</div>'+
+    '<nav class="rail-links" aria-label="Main navigation"><a href="#library" aria-current="page" data-action="library">'+icon('book')+'<span>Library</span></a><a href="#library" data-action="sample">'+icon('compass')+'<span>Discover</span></a><a href="#library" data-action="sample">'+icon('history')+'<span>History</span></a></nav>'+
+    '<a class="account-link" href="#library" data-action="sample" aria-label="Account">'+icon('user')+'<span>Account</span></a></header>'+
+    '<main class="page" id="main" tabindex="-1"><div class="page-header"><h1>Your library</h1><div class="actions">'+action('Import','sample',{before:'up'})+action('Create','sample',{before:'plus'})+'</div></div>'+
+    '<section class="resume" aria-labelledby="resume-title"><div><h2>Continue studying</h2><h3 id="resume-title">Calculus practice</h3></div>'+
+    '<div class="resume-status"><strong>1 of 3 answered</strong>'+progress(1,3,'Questions answered')+saved()+'</div>'+
+    action('Resume','exam',{kind:'resume-button',after:'right'})+'</section>'+
+    '<section class="library-index" aria-labelledby="set-title"><div class="index-head"><div class="index-title"><h2 id="set-title">Study sets</h2><small role="status" id="result-count"></small></div>'+
+    '<div class="filters view" role="group" aria-label="Library view">'+action('Sets','sets',{attrs:'aria-pressed="true"'})+action('Folders','folders',{attrs:'aria-pressed="false"'})+'</div></div>'+
+    '<div class="index-tools"><label class="search-label" for="search"><span>Search library</span><span class="search-field">'+icon('search')+'<input id="search" type="search" placeholder="Find a study set"></span></label>'+
+    '<div class="filters formats" role="group" aria-label="Study set type">'+['All','Exams','Flashcards'].map(entry=>action(entry,'format',{attrs:'data-value="'+entry+'" aria-pressed="'+(entry===format)+'"'})).join('')+'</div></div>'+
+    '<ul class="sets" id="sets"></ul></section></main></div>';
+}
+function map(exam) {
+  const name=exam?'Question':'Card';
+  return '<div class="map" role="group" aria-label="'+name+' navigation">'+Array.from({length:exam?3:2},(_,i)=>
+    '<button type="button" class="map-cell" aria-label="'+name+' '+(i+1)+'" '+(position===i?'aria-current="step" ':'')+'data-action="jump" data-value="'+i+'">'+(i+1)+'</button>').join('')+'</div>';
+}
+function practice() {
+  const exam=screen==='exam';
+  const kind=exam?'Question':'Card';
+  const count=exam?3:2;
+  const lastItem=position===count-1;
+  const title=exam?sets[0].title:sets[1].title;
+  const answered=(selectedAnswer>=0?1:0)+Object.values(writtenAnswers).filter(value=>value.trim()).length;
+  const rated=Object.keys(ratings).length;
+  const status=exam?answered+' of '+count+' answered':rated+' rated · '+(count-rated)+' unreviewed';
+  const flag=action(flags[screen+position]?'Flagged':'Flag for later','flag',{kind:'quiet',before:'flag',attrs:'aria-pressed="'+Boolean(flags[screen+position])+'"'});
+  const question='<div class="question-header"><p class="content-type">'+(position===0?'Single choice':'Written response')+'</p>'+flag+'</div><h1 class="prompt" id="prompt" tabindex="-1">'+examPrompts[position]+'</h1>'+
+    (position===0?'<fieldset class="answers" aria-labelledby="prompt">'+choices.map((choice,i)=>'<label class="answer"><input type="radio" name="answer" value="'+i+'" '+(selectedAnswer===i?'checked':'')+'><span class="option-label">'+String.fromCharCode(65+i)+'</span><span>'+choice+'</span></label>').join('')+'</fieldset>':
+      '<label class="written-answer" for="written">Your answer<textarea id="written"></textarea></label>');
+  const card='<article class="card" aria-live="polite"><p class="content-type">'+(revealed?'Answer':'Question')+'</p>'+
+    (revealed?'<div class="card-answer">'+backs[position]+'</div>':'<h1 class="prompt" id="prompt" tabindex="-1">'+fronts[position]+'</h1>')+'</article>'+
+    '<div class="actions card-controls">'+(revealed?action('Review again','rate',{attrs:'data-value="again"'})+action('Known','rate',{kind:'primary',before:'check',attrs:'data-value="known"'}):action('Reveal answer','reveal',{before:'eye',kind:'primary marker-action'}))+'</div>';
+  return '<div class="frame study-frame"><a class="skip" href="#main">Skip to content</a><aside class="sign-rail study-rail" aria-label="Study session"><a class="back-link" href="#library" data-action="library">'+icon('left')+'Library</a>'+
+    '<div class="study-title">'+title+'</div>'+saved()+'<nav class="study-rail-tools" aria-label="'+kind+' controls"><h2>'+kind+' navigation</h2>'+map(exam)+action('Study text size','size',{kind:'quiet text-size'})+'</nav></aside>'+
+    '<main class="page study" id="main" tabindex="-1" data-size="'+readingSize+'"><header class="route"><span class="route-number" aria-hidden="true">'+(position+1)+'</span>'+
+    '<div class="route-detail"><h2>'+kind+' '+(position+1)+' of '+count+'</h2>'+progress(exam?answered:position+1,count,exam?'Questions answered':'Card position')+'<span id="progress-label">'+status+'</span></div>'+
+    (exam?'<span class="timer" aria-label="Twelve minutes and forty-two seconds remaining">'+icon('clock')+'12:42</span>':'<span></span>')+
+    '<div class="route-controls mobile-study-tools">'+action(exam?'Questions':'Cards','map',{before:'list'})+action('Text size','size',{kind:'quiet',attrs:'aria-label="Study text size"'})+'</div></header>'+
+    '<div class="working-area"><div class="study-content">'+(exam?question:card)+'</div><details class="notes"><summary>'+(exam?'Study notes and confidence':'Study notes and flags')+'</summary><label for="notes">Notes<textarea id="notes"></textarea></label>'+(!exam?flag:'')+'</details>'+
+    '<footer class="study-footer">'+action('Previous','prev',{before:'left',attrs:position===0?'disabled':''})+
+    action('Next','next',{after:'right',kind:exam&&!lastItem?'primary marker-action':'',attrs:lastItem?'disabled':''})+
+    action(exam?'Review and submit':'Finish session','sample',{kind:exam&&lastItem?'primary marker-action finish':'quiet finish'})+'</footer></div></main></div>';
+}
+function refreshRows() {
+  const result=rows();
+  document.querySelector('#sets').innerHTML=result.html;
+  document.querySelector('#set-title').textContent=folders?'Folders':'Study sets';
+  document.querySelector('#result-count').textContent=folders?'0 folders':result.count+' '+(result.count===1?'set':'sets');
+  for(const control of app.querySelectorAll('[data-action="sets"], [data-action="folders"]')) {
+    control.setAttribute('aria-pressed',folders===(control.dataset.action==='folders'));
+  }
+  for(const control of app.querySelectorAll('[data-action="format"]')) {
+    control.setAttribute('aria-pressed',!folders&&format===control.dataset.value);
+  }
+}
+function render() {
+  app.innerHTML=screen==='library'?library():practice();
+  if(screen==='library') {
+    document.querySelector('#search').value=query;
+    refreshRows();
+  } else {
+    const written=document.querySelector('#written');
+    if(written) written.value=writtenAnswers[position]??'';
+    document.querySelector('#notes').value=notes[screen+position]??'';
+  }
+}
+function openScreen(next,{changeHash=true, focus=false}={}) {
+  const previous=screen;
+  screen=['library','exam','flash'].includes(next)?next:'library';
+  position=0;
+  revealed=screen==='flash'&&params.get('face')==='answer';
+  screenSelect.value=screen;
+  if(changeHash) updateHash();
+  render();
+  if(focus) document.querySelector('#main').focus();
+  window.scrollTo(0,0);
+  if(changeHash&&previous!==screen) {
+    playMotion(app.querySelector(screen==='library'?'.resume':'.study-content'),[
+      {opacity:.56,transform:'translateY(5px)'},{opacity:1,transform:'none'}
+    ]);
+  }
+}
+function updateHash() {
+  history.replaceState(null,'','#'+screen+'/'+paletteSelect.value);
+}
+function changePosition(next) {
+  if(!Number.isInteger(next)||next<0||next>=(screen==='exam'?3:2)) return;
+  if(next===position) {
+    if(dialog.open) dialog.close();
+    return;
+  }
+  const offset=next>position?7:-7;
+  const previousFill=app.querySelector('.route .meter-fill');
+  const previousProgress=previousFill&&!reducedMotion.matches
+    ? new DOMMatrixReadOnly(getComputedStyle(previousFill).transform).a
+    : undefined;
+  if(dialog.open) dialog.close();
+  position=next;
+  revealed=false;
+  render();
+  document.querySelector('#prompt')?.focus();
+  playMotion(app.querySelector('.study-content'),[
+    {opacity:.55,transform:'translateX('+offset+'px)'},{opacity:1,transform:'none'}
+  ]);
+  const nextProgress=app.querySelector('.route progress').position;
+  if(previousProgress!==undefined&&Math.abs(previousProgress-nextProgress)>.001) {
+    playMotion(app.querySelector('.route .meter-fill'),[
+      {transform:'scaleX('+previousProgress+')'},{transform:'scaleX('+nextProgress+')'}
+    ],230);
+  }
+}
+function playMotion(target,keyframes,duration=190) {
+  if(!reducedMotion.matches) target?.animate?.(keyframes,{duration,easing:studyEasing});
+}
+reducedMotion.addEventListener('change',event=>{
+  if(event.matches) app.getAnimations?.({subtree:true}).forEach(animation=>animation.cancel());
+});
+function showDialog(title,body) {
+  dialog.innerHTML='<h2 id="dialog-title">'+title+'</h2>'+body+'<form method="dialog"><button class="button">Close</button></form>';
+  dialog.showModal();
+}
+function updateExamProgress() {
+  const answered=(selectedAnswer>=0?1:0)+Object.values(writtenAnswers).filter(value=>value.trim()).length;
+  const meter=app.querySelector('.route .meter');
+  const indicator=meter.querySelector('progress');
+  indicator.value=answered;
+  meter.style.setProperty('--meter-value',indicator.position);
+  document.querySelector('#progress-label').textContent=answered+' of 3 answered';
+}
+document.addEventListener('click',event=>{
+  const control=event.target.closest('[data-action]');
+  if(!control) return;
+  event.preventDefault();
+  const {action:key,value}=control.dataset;
+  switch(key) {
+    case 'library': case 'exam': case 'flash': return openScreen(key,{focus:true});
+    case 'sample': return showDialog('Design preview','<p>This preview includes Library browsing, exam practice, and flashcards.</p>');
+    case 'format': format=value; folders=false; return refreshRows();
+    case 'sets': case 'folders': folders=key==='folders'; return refreshRows();
+    case 'prev': return changePosition(position-1);
+    case 'next': return changePosition(position+1);
+    case 'jump': return changePosition(Number(value));
+    case 'flag':
+      flags[screen+position]=!flags[screen+position];
+      control.innerHTML=icon('flag')+(flags[screen+position]?'Flagged':'Flag for later');
+      control.setAttribute('aria-pressed',flags[screen+position]);
+      return;
+    case 'map':
+      return showDialog(screen==='exam'?'Question navigation':'Card navigation',map(screen==='exam'));
+    case 'size':
+      return showDialog('Study text size','<div class="actions">'+sizes.map(([id,label])=>action(label,'pick-size',{attrs:'data-value="'+id+'" aria-pressed="'+(readingSize===id)+'"'})).join('')+'</div>');
+    case 'pick-size':
+      readingSize=value;
+      document.querySelector('.study').dataset.size=value;
+      return dialog.close();
+    case 'reveal':
+      revealed=true;
+      render();
+      playMotion(app.querySelector('.card-answer'),[
+        {opacity:.38,transform:'translateY(6px)'},{opacity:1,transform:'none'}
+      ],230);
+      return document.querySelector('[data-action="rate"]').focus();
+    case 'rate':
+      ratings[position]=value;
+      if(position===0) return changePosition(1);
+      document.querySelector('#progress-label').textContent=Object.keys(ratings).length+' rated · '+(2-Object.keys(ratings).length)+' unreviewed';
+      return showDialog('Rating selected','<p>You rated the last sample card.</p>');
+  }
+});
+document.addEventListener('input',event=>{
+  const target=event.target;
+  if(target.id==='search') { query=target.value; refreshRows(); }
+  if(target.id==='notes') notes[screen+position]=target.value;
+  if(target.id==='written') { writtenAnswers[position]=target.value; updateExamProgress(); }
+  if(target.name==='answer') { selectedAnswer=Number(target.value); updateExamProgress(); }
+});
+screenSelect.addEventListener('change',()=>openScreen(screenSelect.value));
+paletteSelect.addEventListener('change',()=>{
+  applyPalette(paletteSelect.value);
+  updateHash();
+});
+function openFromHash() {
+  if(location.hash==='#main') return;
+  const [next,palette]=location.hash.slice(1).split('/');
+  applyPalette(palette||params.get('palette'));
+  openScreen(next,{changeHash:false});
+}
+window.addEventListener('hashchange',openFromHash);
+openFromHash();
+</script>
+</body>
+</html>

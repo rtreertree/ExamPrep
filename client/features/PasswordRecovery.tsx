@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
+  BrandMark,
   Button,
   ErrorNotice,
   Field,
@@ -16,7 +17,7 @@ export function PasswordRecoveryPage({ reset = false }: { reset?: boolean }) {
   return (
     <main className="auth-page">
       <div className="auth-form">
-        <div className="wordmark">Exam Prep</div>
+        <BrandMark />
         {reset ? <ResetPassword /> : <RequestReset />}
         <p className="auth-switch">
           <Link to="/sign-in" state={state} replace>

@@ -6,7 +6,7 @@ import {
   type Location,
 } from "react-router-dom";
 import { AuthForm } from "../components/AuthForm";
-import { Button, ErrorNotice, Notice } from "../components/ui";
+import { BrandMark, Button, ErrorNotice, Notice } from "../components/ui";
 import { useAuth } from "../lib/auth";
 
 export function AuthPage() {
@@ -28,7 +28,7 @@ export function AuthPage() {
   return (
     <main className="auth-page">
       <div className="auth-form">
-        <div className="wordmark">Exam Prep</div>
+        <BrandMark />
         {cleanupUser ? (
           <Notice tone="warning">
             <p>
